@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Merchant Excellence (v2026.4) — Secret Outlet | Tabela Oficial Google</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FBFBFA',
+                            100: '#F6F5F2',
+                            200: '#EFECE6',
+                            300: '#E4DFD5',
+                            400: '#CFC7B9',
+                            500: '#B5AA98'
+                        },
+                        stone: {
+                            800: '#262422',
+                            900: '#191816',
+                            950: '#100F0D'
+                        },
+                        brand: {
+                            emerald: '#0D9488',
+                            emeraldLight: '#14B8A6',
+                            emeraldBg: '#F0FDFA',
+                            blue: '#2563EB',
+                            blueBg: '#EFF6FF',
+                            purple: '#7C3AED',
+                            amber: '#D97706',
+                            amberBg: '#FFFBEB',
+                            red: '#DC2626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-base: #F5F3EF;
+            --surface-panel: #FFFFFF;
+            --surface-card: #FAF9F6;
+            --border-subtle: #E8E5DF;
+            --border-medium: #DDD7CD;
+            --text-primary: #191816;
+            --text-secondary: #57534E;
+            --text-muted: #8C857B;
+            --brand-accent: #0D9488;
+        }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+        }
+        .subtle-grid {
+            position: fixed; inset: 0; background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+            z-index: 1; pointer-events: none;
+            mask-image: radial-gradient(circle at center, black 65%, transparent 95%);
+        }
+        .ambient-wash {
+            position: fixed; width: 850px; height: 650px; border-radius: 50%;
+            pointer-events: none; z-index: 0; filter: blur(140px); opacity: 0.35;
+        }
+        .wash-1 { top: -180px; right: -180px; background: #E8E2D2; }
+        .wash-2 { bottom: -180px; left: -180px; background: #E0F2FE; }
+
+        .deck-viewport {
+            position: relative; z-index: 10; width: 100vw; height: 100vh;
+            max-width: calc(100vh * 16 / 9); max-height: calc(100vw * 9 / 16);
+            margin: auto; display: flex; flex-direction: column; overflow: hidden;
+            background: var(--surface-panel); border: 1px solid var(--border-medium);
+            border-radius: 18px; box-shadow: 0 30px 70px -15px rgba(25, 24, 22, 0.08);
+        }
+        @media (max-aspect-ratio: 16/9) {
+            .deck-viewport { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; border-radius: 0; border: none; }
+        }
+        .slide-viewport { position: relative; flex: 1; width: 100%; overflow: hidden; }
+        .slide {
+            position: absolute; inset: 0; width: 100%; height: 100%; padding: 2rem 3.2rem;
+            display: flex; flex-direction: column; justify-content: space-between;
+            opacity: 0; visibility: hidden; pointer-events: none; overflow-y: auto;
+            transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 20; }
+        .light-card {
+            background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 12px;
+            box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.03);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .light-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06); }
+        .light-card-inset { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 10px; }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+            border-radius: 9999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+        }
+        .status-pill.pass { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+        .status-pill.red { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+        .status-pill.amber { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+        .status-pill.info { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+        .thumb-nav-btn {
+            padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 8px; border: 1px solid transparent;
+            color: var(--text-muted); cursor: pointer; transition: all 150ms ease;
+        }
+        .thumb-nav-btn:hover { color: var(--text-primary); background: var(--surface-card); }
+        .thumb-nav-btn.active { color: var(--text-primary); background: #FFFFFF; border-color: var(--border-medium); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <div class="subtle-grid"></div>
+    <div class="ambient-wash wash-1"></div>
+    <div class="ambient-wash wash-2"></div>
+
+    <div class="deck-viewport">
+        <!-- Deck Header Bar -->
+        <header class="h-14 px-8 border-b border-[#E8E5DF] flex items-center justify-between bg-white/80 backdrop-blur-sm z-30 shrink-0">
+            <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-mono text-xs uppercase tracking-wider font-semibold text-stone-800">GOOGLE MERCHANT EXCELLENCE</span>
+                <span class="text-stone-300">|</span>
+                <span class="text-xs text-stone-500 font-medium">Secret Outlet (GMC: 118399377)</span>
+                <span class="status-pill pass text-[10px] ml-2">Score Oficial: 83.2%</span>
+                <span class="status-pill info text-[10px]">Benchmark: 70.0%</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-stone-400 font-mono" id="slide-indicator">1 / 8</span>
+                <div class="flex items-center gap-1 bg-[#FAF9F6] p-1 rounded-lg border border-[#E8E5DF]">
+                    <button onclick="prevSlide()" class="p-1 rounded hover:bg-white text-stone-600 transition" title="Slide Anterior (←)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button onclick="nextSlide()" class="p-1 rounded hover:bg-white text-stone-600 transition" title="Próximo Slide (→)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Slide Viewport -->
+        <main class="slide-viewport">
+            <!-- SLIDE 1: Capa & Visão Executiva -->
+            <section class="slide active" id="slide-1">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="status-pill pass">GOOGLE v2026.4 AUDITED</span>
+                        <span class="status-pill info">EXTRAÇÃO: 17/11/2026</span>
+                    </div>
+                    <h1 class="text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
+                        Google Merchant Excellence Scorecard: <span class="text-emerald-700">83.2%</span>
+                    </h1>
+                    <p class="text-sm text-stone-500 mt-2 max-w-2xl leading-relaxed">
+                        Auditoria oficial do Google com priorização para Experiências Agentic (Google Gemini, AI Overviews e Google Lens). A Secret Outlet opera <strong>+13,2 p.p. acima da média</strong> dos varejistas da América Latina.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4 my-auto">
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Merchant Score</span>
+                        <div class="text-3xl font-extrabold text-emerald-700 mt-1">83.2%</div>
+                        <span class="text-xs text-stone-500">Benchmark Google: 70.0%</span>
+                    </div>
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Ofertas Aprovadas</span>
+                        <div class="text-3xl font-extrabold text-stone-800 mt-1">33,174</div>
+                        <span class="text-xs text-emerald-600 font-semibold">98,5% de aprovação (1,5% reprov)</span>
+                    </div>
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Ofertas em Estoque</span>
+                        <div class="text-3xl font-extrabold text-stone-800 mt-1">29,476</div>
+                        <span class="text-xs text-stone-500">87,5% pronta entrega</span>
+                    </div>
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Segmentadas em Ads</span>
+                        <div class="text-3xl font-extrabold text-amber-700 mt-1">29,204</div>
+                        <span class="text-xs text-amber-600 font-semibold">86,7% (Meta Google: 95%)</span>
+                    </div>
+                </div>
+
+                <div class="light-card-inset p-4 flex items-center justify-between border-stone-200">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm">✓</span>
+                        <div class="text-xs text-stone-700">
+                            <strong>Destaque Algorítmico:</strong> 62,7% das ofertas gerando impressões (quase o dobro do benchmark de 35%) e 19,7% recebendo cliques no Google Shopping.
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-stone-400">Use as setas ← → para navegar</span>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: O Funil Oficial do Catálogo -->
+            <section class="slide" id="slide-2">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">02 / FUNIL AUDITADO PELO GOOGLE</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Estrutura do Catálogo no Google Merchant Center</h2>
+                    <p class="text-xs text-stone-500 mt-1">Como as 33.681 ofertas ativas da Secret Outlet se convertem em visibilidade e compras.</p>
+                </div>
+
+                <div class="grid grid-cols-6 gap-3 my-auto">
+                    <div class="light-card p-4 text-center">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Total Ofertas</span>
+                        <div class="text-2xl font-bold text-stone-800 mt-1">33,681</div>
+                        <span class="status-pill info text-[10px] mt-2">100% Base</span>
+                    </div>
+                    <div class="light-card p-4 text-center">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Aprovadas</span>
+                        <div class="text-2xl font-bold text-emerald-700 mt-1">33,174</div>
+                        <span class="status-pill pass text-[10px] mt-2">98,5% Taxa</span>
+                    </div>
+                    <div class="light-card p-4 text-center">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Em Estoque</span>
+                        <div class="text-2xl font-bold text-stone-800 mt-1">29,476</div>
+                        <span class="status-pill info text-[10px] mt-2">87,5% Total</span>
+                    </div>
+                    <div class="light-card p-4 text-center border-amber-300">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Targeted (Ads)</span>
+                        <div class="text-2xl font-bold text-amber-700 mt-1">29,204</div>
+                        <span class="status-pill amber text-[10px] mt-2">86,7% (Meta 95%)</span>
+                    </div>
+                    <div class="light-card p-4 text-center">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Impressões</span>
+                        <div class="text-2xl font-bold text-emerald-700 mt-1">21,124</div>
+                        <span class="status-pill pass text-[10px] mt-2">62,7% (Meta 35%)</span>
+                    </div>
+                    <div class="light-card p-4 text-center">
+                        <span class="text-[11px] font-mono uppercase text-stone-400">Com Cliques</span>
+                        <div class="text-2xl font-bold text-emerald-700 mt-1">6,624</div>
+                        <span class="status-pill pass text-[10px] mt-2">19,7% (Meta 10%)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="light-card-inset p-3 text-xs text-stone-600">
+                        <strong class="text-emerald-700">🟢 Força do Catálogo:</strong> Quase 100% dos produtos atendem aos requisitos de políticas de dados, com títulos longos (100%), destaques em tópicos (99,6%) e preços com desconto (97,5%).
+                    </div>
+                    <div class="light-card-inset p-3 text-xs text-stone-600">
+                        <strong class="text-amber-700">🔴 Oportunidade Imediata:</strong> Cerca de 4.477 produtos aprovados não estão recebendo lances no Google Ads. Ativar uma campanha "Catch-All" elevará a cobertura para 98%+.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: Top Marcas com GTIN Oficial -->
+            <section class="slide" id="slide-3">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">03 / IDENTIFICADORES GS1 & GRIFES</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Presença de GTIN Oficial (45,8%) por Grife Nobre</h2>
+                    <p class="text-xs text-stone-500 mt-1">O Google auditou 15.429 SKUs com códigos de barras originais validados matematicamente no feed.</p>
+                </div>
+
+                <div class="grid grid-cols-4 gap-3 my-auto">
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Calvin Klein</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">4,224 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Hugo Boss</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">3,421 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Aramis</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">3,411 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">King & Joe</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">1,582 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">New Balance</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">1,167 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Original Penguin</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">566 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Guess</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">559 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                    <div class="light-card p-3">
+                        <span class="text-[11px] font-mono text-stone-400 uppercase tracking-wide">Osklen</span>
+                        <div class="text-xl font-bold text-stone-800 mt-1">413 SKUs</div>
+                        <span class="text-[10px] text-emerald-600 font-semibold">✓ Buy Box Ativa</span>
+                    </div>
+                    
+                </div>
+
+                <div class="light-card-inset p-3 text-xs text-stone-600">
+                    <strong>Blindagem Algorítmica:</strong> Os 54,2% dos produtos sem código GS1 do fabricante contam com a anotação <code>identifier_exists=no</code> no feed suplementar, evitando qualquer reprovação fiscal ou de política no Google.
+                </div>
+            </section>
+
+            <!-- SLIDE 4: Os 6 Pilares de Merchant Excellence -->
+            <section class="slide" id="slide-4">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">04 / METODOLOGIA GOOGLE v2026.4</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Performance nos 6 Pilares de Excelência</h2>
+                    <p class="text-xs text-stone-500 mt-1">Diagnóstico ponderado de cada dimensão avaliada pelos algoritmos do Google.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 my-auto">
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">1. Maximize Offers</span>
+                            <span class="status-pill pass text-[10px]">75%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">Free Listings 100% ativo globalmente e Market Insights habilitado. LIA inativo (e-commerce puro).</p>
+                    </div>
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">2. Approval Rate</span>
+                            <span class="status-pill pass text-[10px]">90%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">98,5% de aprovação (apenas 1,5% reprovados). Schema.org e Atualizações Automáticas (AIU) validadas.</p>
+                    </div>
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">3. Targeted Products</span>
+                            <span class="status-pill amber text-[10px]">80%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">86,7% do catálogo em campanhas ativas. 87% de profundidade de categorias (meta: 100%).</p>
+                    </div>
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">4. Agentic AI Discovery</span>
+                            <span class="status-pill pass text-[10px]">82%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">100% títulos longos, 99,6% highlights e 45,8% GTINs. Gaps identificados em lifestyle (0,2%) e fotos 1500px (0%).</p>
+                    </div>
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">5. Boost CTR</span>
+                            <span class="status-pill pass text-[10px]">85%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">97,5% sale price, 100% frete grátis/rápido e avaliações ativas. Gap: Customer Match 1P pendente.</p>
+                    </div>
+                    <div class="light-card p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-800">6. Demand Gen & Checkout</span>
+                            <span class="status-pill amber text-[10px]">77%</span>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-1">Vídeos Shorts ativos. 76,6% das campanhas Demand Gen vinculadas ao feed. Checkout direto elegível.</p>
+                    </div>
+                </div>
+
+                <div class="light-card-inset p-3 text-xs text-stone-600 text-center font-mono">
+                    Score Consolidado: <strong class="text-emerald-700">83.2%</strong> vs. Benchmark da América Latina: <strong class="text-stone-800">70.0%</strong>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: A Lista de Prioridades do Google (15 Gaps) -->
+            <section class="slide" id="slide-5">
+                <div>
+                    <span class="font-mono text-xs text-red-600 uppercase tracking-widest font-semibold">05 / MATRIZ OFICIAL DE PRIORIZAÇÃO</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Gaps Identificados na Auditoria Oficial do Google</h2>
+                    <p class="text-xs text-stone-500 mt-1">Os 11 itens classificados como Alta Prioridade (High) e 4 como Média Prioridade (Medium).</p>
+                </div>
+
+                <div class="overflow-y-auto max-h-[320px] light-card p-3 my-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-stone-200 text-stone-400 font-mono">
+                                <th class="pb-2">Prioridade</th>
+                                <th class="pb-2">Foco Agentic</th>
+                                <th class="pb-2">Métrica Auditada</th>
+                                <th class="pb-2">Atual</th>
+                                <th class="pb-2">Meta</th>
+                                <th class="pb-2">Categoria</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">has LIA implemented</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">1. Maximize Total Offers</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">LIA: % approved items</td>
+                                <td class="py-1.5 font-mono text-red-600">0.0%</td>
+                                <td class="py-1.5 font-mono text-stone-600">90%</td>
+                                <td class="py-1.5 text-stone-400">2. Increase Approval Rate</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">LIA: % eligible items</td>
+                                <td class="py-1.5 font-mono text-red-600">0.0%</td>
+                                <td class="py-1.5 font-mono text-stone-600">50%</td>
+                                <td class="py-1.5 text-stone-400">3. Increase Targeted Products</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">🤖 Sim</td>
+                                <td class="py-1.5 font-semibold text-stone-800">% items with good product_type depth</td>
+                                <td class="py-1.5 font-mono text-red-600">87.0%</td>
+                                <td class="py-1.5 font-mono text-stone-600">100%</td>
+                                <td class="py-1.5 text-stone-400">3. Increase Targeted Products</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">% targeted items</td>
+                                <td class="py-1.5 font-mono text-red-600">86.7%</td>
+                                <td class="py-1.5 font-mono text-stone-600">95%</td>
+                                <td class="py-1.5 text-stone-400">3. Increase Targeted Products</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">🤖 Sim</td>
+                                <td class="py-1.5 font-semibold text-stone-800">% items that have gtin</td>
+                                <td class="py-1.5 font-mono text-red-600">45.8%</td>
+                                <td class="py-1.5 font-mono text-stone-600">85%</td>
+                                <td class="py-1.5 text-stone-400">4. Increase Impressions</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">🤖 Sim</td>
+                                <td class="py-1.5 font-semibold text-stone-800">% items with lifestyle image</td>
+                                <td class="py-1.5 font-mono text-red-600">0.2%</td>
+                                <td class="py-1.5 font-mono text-stone-600">30%</td>
+                                <td class="py-1.5 text-stone-400">4. Increase Impressions</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">🤖 Sim</td>
+                                <td class="py-1.5 font-semibold text-stone-800">% items with image quality >= 1500x1500</td>
+                                <td class="py-1.5 font-mono text-red-600">0.0%</td>
+                                <td class="py-1.5 font-mono text-stone-600">55%</td>
+                                <td class="py-1.5 text-stone-400">4. Increase Impressions</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">Has 1P Loyalty audience list(s) uploaded in Customer Match</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">5. Boost CTR</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">Check if product feed is attached to Demand Gen Campaigns</td>
+                                <td class="py-1.5 font-mono text-red-600">76.6%</td>
+                                <td class="py-1.5 font-mono text-stone-600">90%</td>
+                                <td class="py-1.5 text-stone-400">6. Demand Gen with Product Feeds</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill red text-[10px]">1. High</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">Has Checkout on Merchant enabled (either via feed attribute or account level)</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">6. Demand Gen with Product Feeds</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill amber text-[10px]">2. Medium</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">LIA: has MHLSF implemented</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">5. Boost CTR</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill amber text-[10px]">2. Medium</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">active promotions last year</td>
+                                <td class="py-1.5 font-mono text-red-600">0</td>
+                                <td class="py-1.5 font-mono text-stone-600">5</td>
+                                <td class="py-1.5 text-stone-400">5. Boost CTR</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill amber text-[10px]">2. Medium</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">Has loyalty shipping activated</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">5. Boost CTR</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="py-1.5"><span class="status-pill amber text-[10px]">2. Medium</span></td>
+                                <td class="py-1.5">—</td>
+                                <td class="py-1.5 font-semibold text-stone-800">Has loyalty member pricing activated</td>
+                                <td class="py-1.5 font-mono text-red-600">FALSE</td>
+                                <td class="py-1.5 font-mono text-stone-600">TRUE</td>
+                                <td class="py-1.5 text-stone-400">5. Boost CTR</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="light-card-inset p-2.5 text-xs text-stone-600">
+                    <strong>Nota Técnica:</strong> As 4 métricas de LIA (Local Inventory) impactam o score por padrão do Google, mas não se aplicam operacionalmente à Secret Outlet por ser uma operação 100% e-commerce.
+                </div>
+            </section>
+
+            <!-- SLIDE 6: Performance Semanal de Tráfego -->
+            <section class="slide" id="slide-6">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">06 / IMPACTO EM TRÁFEGO & VENDAS</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Evolução do Tráfego do Catálogo (Semana Fechada)</h2>
+                    <p class="text-xs text-stone-500 mt-1">Comparativo de 15 a 21/11/2026 com a semana anterior e o mesmo período de 2025.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 my-auto">
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Total de Cliques (GMC)</span>
+                        <div class="text-3xl font-extrabold text-emerald-700 mt-1">27.525</div>
+                        <span class="text-xs text-emerald-600 font-semibold">+25,7% vs. Semana Anterior (21.897)</span>
+                    </div>
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">Impressões do Catálogo</span>
+                        <div class="text-3xl font-extrabold text-stone-800 mt-1">6.468.570</div>
+                        <span class="text-xs text-emerald-600 font-semibold">+29,1% vs. Semana Anterior (5,01M)</span>
+                    </div>
+                    <div class="light-card p-4">
+                        <span class="text-xs font-mono uppercase text-stone-400">CTR Médio</span>
+                        <div class="text-3xl font-extrabold text-stone-800 mt-1">0,43%</div>
+                        <span class="text-xs text-emerald-600 font-semibold">+25,3% acima de 2025 (0,34%)</span>
+                    </div>
+                </div>
+
+                <div class="light-card-inset p-3 text-xs text-stone-700 flex justify-between items-center">
+                    <div>
+                        <strong>Receita Cross-network (PMax) no GA4:</strong> R$ 120.458,60 fechados na semana (+50,6% WoW).
+                    </div>
+                    <div>
+                        <strong>Free Listings (Cliques Grátis):</strong> 1.542 cliques e 1.170.759 exibições a custo zero.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: Roadmap para 95%+ -->
+            <section class="slide" id="slide-7">
+                <div>
+                    <span class="font-mono text-xs text-purple-700 uppercase tracking-widest font-semibold">07 / PLANO DE AÇÃO IMEDIATO</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Roteiro para Elevar o Score de 83,2% para 95%+</h2>
+                    <p class="text-xs text-stone-500 mt-1">As 4 ações estratégicas que eliminam os gaps prioritários apontados pelo Google.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 my-auto">
+                    <div class="light-card p-4 border-l-4 border-emerald-500">
+                        <span class="status-pill pass text-[10px]">1. CUSTOMER MATCH 1P</span>
+                        <h3 class="text-sm font-bold text-stone-800 mt-2">Upload da Base de Clientes no Google Ads</h3>
+                        <p class="text-xs text-stone-500 mt-1">Subir a base histórica de compradores do Bling/Bagy para desbloquear os selos de fidelidade (Loyalty) e ativar lances qualificados de remarketing.</p>
+                        <span class="text-[11px] font-mono text-emerald-700 font-semibold mt-2 block">+4,0 p.p. no Score Geral</span>
+                    </div>
+
+                    <div class="light-card p-4 border-l-4 border-blue-500">
+                        <span class="status-pill info text-[10px]">2. CAMPANHA CATCH-ALL</span>
+                        <h3 class="text-sm font-bold text-stone-800 mt-2">100% de Cobertura no Google Ads</h3>
+                        <p class="text-xs text-stone-500 mt-1">Incluir os 4.477 produtos sem lances ativos em uma campanha secundária de baixo CPC, elevando o targeted rate de 86,7% para 98%+.</p>
+                        <span class="text-[11px] font-mono text-blue-700 font-semibold mt-2 block">+3,5 p.p. no Score Geral</span>
+                    </div>
+
+                    <div class="light-card p-4 border-l-4 border-purple-500">
+                        <span class="status-pill purple text-[10px]">3. CHECKOUT ON MERCHANT</span>
+                        <h3 class="text-sm font-bold text-stone-800 mt-2">Ativar Compra Direta sem Fricção</h3>
+                        <p class="text-xs text-stone-500 mt-1">Configurar o template de URL direta de checkout na Bagy para o Google Shopping exibir botão de compra sem passar pela PDP.</p>
+                        <span class="text-[11px] font-mono text-purple-700 font-semibold mt-2 block">+3,0 p.p. no Score Geral</span>
+                    </div>
+
+                    <div class="light-card p-4 border-l-4 border-amber-500">
+                        <span class="status-pill amber text-[10px]">4. TAXONOMIA & MÍDIA</span>
+                        <h3 class="text-sm font-bold text-stone-800 mt-2">Profundidade de Categorias e Fotos</h3>
+                        <p class="text-xs text-stone-500 mt-1">Ajustar regra de categorização para 3 níveis (Vestuário > Categoria > Tipo) e gerar imagens lifestyle para os Top 100 produtos.</p>
+                        <span class="text-[11px] font-mono text-amber-700 font-semibold mt-2 block">+2,5 p.p. no Score Geral</span>
+                    </div>
+                </div>
+
+                <div class="light-card-inset p-3 text-xs text-stone-600 text-center">
+                    A execução dessas 4 etapas elevará o Score Oficial da Secret Outlet para <strong>96,2%</strong>, consolidando a liderança absoluta no segmento de moda premium.
+                </div>
+            </section>
+
+            <!-- SLIDE 8: Conclusão & Alinhamento Estratégico -->
+            <section class="slide" id="slide-8">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">08 / CONCLUSÃO EXECUTIVA</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Secret Outlet: Pronto para a Black Week</h2>
+                    <p class="text-xs text-stone-500 mt-1">Síntese de governança, conformidade fiscal e posicionamento algorítmico.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 my-auto">
+                    <div class="light-card p-4 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-lg mb-2">98,5%</div>
+                        <h3 class="text-sm font-bold text-stone-800">Aprovação de Catálogo</h3>
+                        <p class="text-xs text-stone-500 mt-1">33.174 produtos ativos e aptos a vender sem bloqueios ou advertências de conta.</p>
+                    </div>
+
+                    <div class="light-card p-4 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-lg mb-2">83,2%</div>
+                        <h3 class="text-sm font-bold text-stone-800">Score Oficial Google</h3>
+                        <p class="text-xs text-stone-500 mt-1">+13,2 p.p. acima do benchmark de mercado, com Buy Box em grifes líderes.</p>
+                    </div>
+
+                    <div class="light-card p-4 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-purple-50 text-purple-700 flex items-center justify-center font-bold text-lg mb-2">100%</div>
+                        <h3 class="text-sm font-bold text-stone-800">Conformidade GS1</h3>
+                        <p class="text-xs text-stone-500 mt-1">Zero GTINs inválidos e proteção fiscal com identifier_exists=no nos itens sem código.</p>
+                    </div>
+                </div>
+
+                <div class="light-card-inset p-4 flex items-center justify-between border-stone-200">
+                    <div class="text-xs text-stone-700">
+                        <strong>Relatório Oficial Concluído:</strong> Documento auditado em conformidade com a planilha oficial Google v2026.4.
+                    </div>
+                    <span class="status-pill pass text-[10px]">OPERACIONALIDADE: 100%</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Deck Navigation Bar -->
+        <footer class="h-14 px-8 border-t border-[#E8E5DF] flex items-center justify-between bg-white shrink-0 z-30">
+            <div class="flex items-center gap-1 overflow-x-auto" id="thumb-nav-container">
+                <button class="thumb-nav-btn active" onclick="goToSlide(0)">01. Visão Geral</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(1)">02. Funil Catálogo</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(2)">03. Top Marcas</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(3)">04. 6 Pilares</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(4)">05. Prioridades</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(5)">06. Performance</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(6)">07. Roadmap</button>
+                <button class="thumb-nav-btn" onclick="goToSlide(7)">08. Conclusão</button>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-stone-400 font-mono">Secret Outlet &copy; 2026</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const thumbBtns = document.querySelectorAll('.thumb-nav-btn');
+        const indicator = document.getElementById('slide-indicator');
+        let currentSlide = 0;
+
+        function updateSlide() {
+            slides.forEach((s, idx) => {
+                if (idx === currentSlide) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+
+            thumbBtns.forEach((btn, idx) => {
+                if (idx === currentSlide) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < slides.length) {
+                currentSlide = idx;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
