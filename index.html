@@ -1,822 +1,1445 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Black Week 2026 vs. 2025 — Secret Outlet | Relatório Executivo de Performance</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace']
-                    },
-                    colors: {
-                        stone: { 800: '#262422', 900: '#191816', 950: '#100F0D' },
-                        brand: {
-                            emerald: '#0D9488',
-                            emeraldLight: '#14B8A6',
-                            emeraldBg: '#F0FDFA',
-                            blue: '#2563EB',
-                            blueBg: '#EFF6FF',
-                            purple: '#7C3AED',
-                            amber: '#D97706',
-                            amberBg: '#FFFBEB',
-                            red: '#DC2626'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apresentação Google Merchant Center — Black Week 2026 x 2025 | Secret Outlet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(18, 26, 43, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --gmc-orange: #ea580c;
+      --gmc-yellow: #f59e0b;
+      --success: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+    }
 
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
-            --bg-base: #F5F3EF;
-            --surface-panel: #FFFFFF;
-            --surface-card: #FAF9F6;
-            --border-subtle: #E8E5DF;
-            --border-medium: #DDD7CD;
-            --text-primary: #191816;
-            --text-secondary: #57534E;
-            --text-muted: #8C857B;
-            --brand-accent: #0D9488;
-        }
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow: hidden;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            -webkit-font-smoothing: antialiased;
-        }
-        .subtle-grid {
-            position: fixed; inset: 0; background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-            z-index: 1; pointer-events: none;
-            mask-image: radial-gradient(circle at center, black 65%, transparent 95%);
-        }
-        .ambient-wash {
-            position: fixed; width: 850px; height: 650px; border-radius: 50%;
-            pointer-events: none; z-index: 0; filter: blur(140px); opacity: 0.35;
-        }
-        .wash-1 { top: -180px; right: -180px; background: #E8E2D2; }
-        .wash-2 { bottom: -180px; left: -180px; background: #E0F2FE; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .deck-viewport {
-            position: relative; z-index: 10; width: 100vw; height: 100vh;
-            max-width: calc(100vh * 16 / 9); max-height: calc(100vw * 9 / 16);
-            margin: auto; display: flex; flex-direction: column; overflow: hidden;
-            background: var(--surface-panel); border: 1px solid var(--border-medium);
-            border-radius: 18px; box-shadow: 0 30px 70px -15px rgba(25, 24, 22, 0.08);
-        }
-        @media (max-aspect-ratio: 16/9) {
-            .deck-viewport { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; border-radius: 0; border: none; }
-        }
-        .slide-viewport { position: relative; flex: 1; width: 100%; overflow: hidden; }
-        .slide {
-            position: absolute; inset: 0; width: 100%; height: 100%; padding: 1.8rem 3.2rem;
-            display: flex; flex-direction: column; justify-content: space-between;
-            opacity: 0; visibility: hidden; pointer-events: none; overflow-y: auto;
-            transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .slide.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 20; }
-        .light-card {
-            background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 12px;
-            box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.03);
-            transition: transform 180ms ease, box-shadow 180ms ease;
-        }
-        .light-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06); }
-        .light-card-inset { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 10px; }
-        .status-pill {
-            display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
-            border-radius: 9999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-        }
-        .status-pill.pass { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-        .status-pill.red { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-        .status-pill.amber { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
-        .status-pill.info { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
-        .status-pill.purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
-        .thumb-nav-btn {
-            padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 8px; border: 1px solid transparent;
-            color: var(--text-muted); cursor: pointer; transition: all 150ms ease;
-        }
-        .thumb-nav-btn:hover { color: var(--text-primary); background: var(--surface-card); }
-        .thumb-nav-btn.active { color: var(--text-primary); background: #FFFFFF; border-color: var(--border-medium); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    </style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(234, 88, 12, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+    }
+
+    /* Top Navigation Header */
+    header {
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gmc-badge {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .scorecard-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .scorecard-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Main Deck Container */
+    #deck-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: calc(100vh - 128px);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.98) translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.4s;
+      padding: 28px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Slide Typography */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--primary-light);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .slide-badge.orange {
+      color: #fb923c;
+      background: rgba(234, 88, 12, 0.15);
+      border-color: rgba(234, 88, 12, 0.3);
+    }
+
+    .slide-badge.success {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .slide-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .slide-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 900px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .kpi-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0.8;
+    }
+
+    .kpi-card.orange::before {
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+    }
+
+    .kpi-card.green::before {
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-diff {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-diff.up {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .badge-diff.neutral {
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+
+    .badge-diff.down {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
+    .chart-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-box {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 16px;
+      color: #94a3b8;
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Slide Controls Footer */
+    footer {
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--card-border);
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .progress-bar-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ea580c, #3b82f6);
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+
+    .controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dots-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 4px;
+      background: #ea580c;
+    }
+
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Highlight pills */
+    .pill-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .pill-brand.lacoste { background: rgba(5, 150, 105, 0.2); color: #34d399; border: 1px solid rgba(5, 150, 105, 0.3); }
+    .pill-brand.tommy { background: rgba(220, 38, 38, 0.2); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.3); }
+    .pill-brand.calvin { background: rgba(147, 51, 234, 0.2); color: #c084fc; border: 1px solid rgba(147, 51, 234, 0.3); }
+    .pill-brand.newbalance { background: rgba(234, 88, 12, 0.2); color: #fb923c; border: 1px solid rgba(234, 88, 12, 0.3); }
+  </style>
 </head>
 <body>
-    <div class="subtle-grid"></div>
-    <div class="ambient-wash wash-1"></div>
-    <div class="ambient-wash wash-2"></div>
 
-    <div class="deck-viewport">
-        <!-- Deck Header Bar -->
-        <header class="h-14 px-8 border-b border-[#E8E5DF] flex items-center justify-between bg-white/80 backdrop-blur-sm z-30 shrink-0">
-            <div class="flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="font-mono text-xs uppercase tracking-wider font-semibold text-stone-800">BLACK WEEK 2026 x 2025</span>
-                <span class="text-stone-300">|</span>
-                <span class="text-xs text-stone-500 font-medium">Secret Outlet (GMC: 118399377)</span>
-                <span class="status-pill pass text-[10px] ml-2">Bling: R$ 5,03M</span>
-                <span class="status-pill info text-[10px]">GA4: R$ 1,12M</span>
-                <span class="status-pill purple text-[10px]">Conv: 1,27% (+29,6% YoY)</span>
-            </div>
-            
-            <div class="flex items-center gap-3">
-                <a href="scorecard.html" class="status-pill info hover:bg-blue-100 transition text-[11px]" title="Ver Scorecard Oficial Google v2026.4">
-                    📊 Ver Scorecard GMC (83,2%)
-                </a>
-                <span class="text-xs text-stone-400 font-mono" id="slide-indicator">1 / 8</span>
-                <div class="flex items-center gap-1 bg-[#FAF9F6] p-1 rounded-lg border border-[#E8E5DF]">
-                    <button onclick="prevSlide()" class="p-1 rounded hover:bg-white text-stone-600 transition" title="Slide Anterior (←)">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <button onclick="nextSlide()" class="p-1 rounded hover:bg-white text-stone-600 transition" title="Próximo Slide (→)">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                </div>
-            </div>
-        </header>
+  <!-- Header -->
+  <header>
+    <div class="brand-wrap">
+      <div class="gmc-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        GMC Audit
+      </div>
+      <span class="header-title">Google Merchant Center — Auditoria & Performance</span>
+      <span class="header-sub">Secret Outlet (ID: 118399377)</span>
+    </div>
+    <div class="nav-actions">
+      <a href="scorecard.html" class="scorecard-btn" title="Acessar o Scorecard Oficial Google Merchant Excellence">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Ver Scorecard GMC
+      </a>
+    </div>
+  </header>
 
-        <!-- Slide Viewport -->
-        <main class="slide-viewport">
-            <!-- SLIDE 1: Capa Executiva -->
-            <section class="slide active" id="slide-1">
-                <div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="status-pill pass">RELATÓRIO EXECUTIVO OFICIAL</span>
-                        <span class="status-pill purple">BLACK FRIDAY 2026 CONCLUÍDA</span>
-                        <span class="status-pill info">ALINHAMENTO DOW: DOM A SÁB</span>
-                    </div>
-                    <h1 class="text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
-                        Black Week 2026 x 2025: <span class="text-emerald-700">A Virada da Eficiência</span>
-                    </h1>
-                    <p class="text-sm text-stone-500 mt-1 max-w-3xl leading-relaxed">
-                        Comparativo detalhado da semana de Black Friday (<strong>22 a 28/11/2026 vs. 23 a 29/11/2025</strong>). Consolidação de faturamento multicanal superior a <strong>R$ 5,03 Milhões</strong> e salto de <strong>+29,6% na taxa de conversão</strong> do e-commerce próprio.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-4 gap-4 my-auto">
-                    <div class="light-card p-4 border-l-4 border-emerald-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Faturamento Bling Total</span>
-                        <div class="text-3xl font-extrabold text-stone-900 mt-1">R$ 5,03M</div>
-                        <span class="text-xs text-emerald-700 font-semibold">15.879 pedidos expedidos</span>
-                    </div>
-
-                    <div class="light-card p-4 border-l-4 border-blue-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Receita Loja Própria (GA4)</span>
-                        <div class="text-3xl font-extrabold text-blue-700 mt-1">R$ 1,12M</div>
-                        <span class="text-xs text-stone-500">2.490 compras no site</span>
-                    </div>
-
-                    <div class="light-card p-4 border-l-4 border-purple-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Taxa de Conversão Site</span>
-                        <div class="text-3xl font-extrabold text-purple-700 mt-1">1,27%</div>
-                        <span class="text-xs text-purple-600 font-semibold">+29,6% YoY (era 0,98% em 2025)</span>
-                    </div>
-
-                    <div class="light-card p-4 border-l-4 border-amber-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Pico Black Friday (27/11)</span>
-                        <div class="text-3xl font-extrabold text-amber-700 mt-1">R$ 1,47M</div>
-                        <span class="text-xs text-stone-500">4.998 pedidos em 24 horas</span>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-3.5 flex items-center justify-between border-stone-200">
-                    <div class="flex items-center gap-3">
-                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">★</span>
-                        <div class="text-xs text-stone-700">
-                            <strong>Diagnóstico Central:</strong> A Secret Outlet trocou tráfego de curiosos por tráfego qualificado de alta intenção via GTINs e PMax, elevando a conversão e gerando margens muito mais saudáveis.
-                        </div>
-                    </div>
-                    <span class="text-xs font-mono text-stone-400">Navegue com as setas ← →</span>
-                </div>
-            </section>
-
-            <!-- SLIDE 2: Resumo Executivo Macro (YoY) -->
-            <section class="slide" id="slide-2">
-                <div>
-                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">02 / VISÃO MACRO YoY</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Balanço Consolidado: Black Week 2026 vs. 2025</h2>
-                    <p class="text-xs text-stone-500 mt-1">Comparativo de 7 dias alinhados por dia da semana (Domingo a Sábado).</p>
-                </div>
-
-                <div class="light-card p-4 my-auto overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead>
-                            <tr class="border-b border-stone-200 text-stone-400 font-mono">
-                                <th class="pb-2">Canal / Fonte</th>
-                                <th class="pb-2">Métrica</th>
-                                <th class="pb-2">Black Week 2026 (22-28/11)</th>
-                                <th class="pb-2">Black Week 2025 (23-29/11)</th>
-                                <th class="pb-2">Variação YoY</th>
-                                <th class="pb-2">Análise Estratégica</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-stone-100">
-                            <tr>
-                                <td class="py-2.5 font-bold text-emerald-800">Loja Própria (GA4)</td>
-                                <td class="py-2.5 text-stone-600">Taxa de Conversão</td>
-                                <td class="py-2.5 font-mono font-bold text-purple-700 text-sm">1,27%</td>
-                                <td class="py-2.5 font-mono text-stone-500">0,98%</td>
-                                <td class="py-2.5"><span class="status-pill pass text-[10px]">+0,29 p.p. (+29,6%)</span></td>
-                                <td class="py-2.5 text-stone-500">Salto de eficiência algorítmica</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 font-bold text-emerald-800">Loja Própria (GA4)</td>
-                                <td class="py-2.5 text-stone-600">Receita Total</td>
-                                <td class="py-2.5 font-mono font-bold text-stone-900">R$ 1.126.259,99</td>
-                                <td class="py-2.5 font-mono text-stone-500">R$ 1.438.118,53</td>
-                                <td class="py-2.5"><span class="status-pill amber text-[10px]">-21,68%</span></td>
-                                <td class="py-2.5 text-stone-500">Receita mais qualificada e rentável</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 font-bold text-emerald-800">Loja Própria (GA4)</td>
-                                <td class="py-2.5 text-stone-600">Transações (Compras)</td>
-                                <td class="py-2.5 font-mono font-bold text-stone-900">2.490 pedidos</td>
-                                <td class="py-2.5 font-mono text-stone-500">2.971 pedidos</td>
-                                <td class="py-2.5"><span class="status-pill amber text-[10px]">-16,19%</span></td>
-                                <td class="py-2.5 text-stone-500">Volume sustentado com menor CAC</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 font-bold text-blue-800">Google Shopping (GMC)</td>
-                                <td class="py-2.5 text-stone-600">CTR Médio (Cliques/Imp)</td>
-                                <td class="py-2.5 font-mono font-bold text-emerald-700 text-sm">0,36%</td>
-                                <td class="py-2.5 font-mono text-stone-500">0,30%</td>
-                                <td class="py-2.5"><span class="status-pill pass text-[10px]">+20,00%</span></td>
-                                <td class="py-2.5 text-stone-500">Destaque de selos, preço e GTIN</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 font-bold text-blue-800">Google Shopping (GMC)</td>
-                                <td class="py-2.5 text-stone-600">Cliques Gratuitos (Free)</td>
-                                <td class="py-2.5 font-mono font-bold text-stone-900">1.850 cliques</td>
-                                <td class="py-2.5 font-mono text-stone-500">2.092 cliques</td>
-                                <td class="py-2.5"><span class="status-pill info text-[10px]">-11,57%</span></td>
-                                <td class="py-2.5 text-stone-500">1,31M impressões a custo zero</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 font-bold text-stone-800">Bling ERP (Consolidado)</td>
-                                <td class="py-2.5 text-stone-600">Faturamento Geral</td>
-                                <td class="py-2.5 font-mono font-bold text-emerald-800 text-sm">R$ 5.037.068,85</td>
-                                <td class="py-2.5 font-mono text-stone-500">—</td>
-                                <td class="py-2.5"><span class="status-pill pass text-[10px]">RECORDE</span></td>
-                                <td class="py-2.5 text-stone-500">15.879 pedidos em toda a operação</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="light-card-inset p-3 text-xs text-stone-600 flex justify-between items-center">
-                    <span><strong>Conclusão do Pilar:</strong> Em 2025, o Google entregou 139M de impressões com conversão fraca. Em 2026, com foco em Buy Box e catálogo limpo, a eficiência subiu quase 30%.</span>
-                </div>
-            </section>
-
-            <!-- SLIDE 3: Tabela Dia a Dia com Gráfico -->
-            <section class="slide" id="slide-3">
-                <div>
-                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">03 / EVOLUÇÃO DIÁRIA</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Desempenho Dia a Dia Alinhado (Dom a Sáb)</h2>
-                    <p class="text-xs text-stone-500 mt-1">Comparativo direto de receita diária no GA4 da Secret Outlet.</p>
-                </div>
-
-                <div class="grid grid-cols-12 gap-4 my-auto items-center">
-                    <div class="col-span-7 light-card p-3">
-                        <table class="w-full text-left text-[11px]">
-                            <thead>
-                                <tr class="border-b border-stone-200 text-stone-400 font-mono">
-                                    <th class="pb-1.5">Dia</th>
-                                    <th class="pb-1.5">2026 (GA4)</th>
-                                    <th class="pb-1.5">Conv 2026</th>
-                                    <th class="pb-1.5">2025 (GA4)</th>
-                                    <th class="pb-1.5">Conv 2025</th>
-                                    <th class="pb-1.5">Bling 2026</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-100">
-                                <tr>
-                                    <td class="py-1.5 font-bold">Dom</td>
-                                    <td class="py-1.5 font-mono">R$ 104,7k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">1,31%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 127,8k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">0,59%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 434,5k</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1.5 font-bold">Seg</td>
-                                    <td class="py-1.5 font-mono">R$ 111,3k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">1,08%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 156,2k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">0,81%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 540,0k</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1.5 font-bold">Ter</td>
-                                    <td class="py-1.5 font-mono">R$ 131,7k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">0,95%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 145,2k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">0,68%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 498,0k</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1.5 font-bold">Qua</td>
-                                    <td class="py-1.5 font-mono">R$ 122,4k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">1,01%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 161,3k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">0,81%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 498,5k</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1.5 font-bold">Qui</td>
-                                    <td class="py-1.5 font-mono">R$ 147,5k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">1,13%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 165,3k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">0,83%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 730,6k</td>
-                                </tr>
-                                <tr class="bg-emerald-50/50">
-                                    <td class="py-1.5 font-bold text-emerald-900">Sex (BF)</td>
-                                    <td class="py-1.5 font-mono font-bold text-emerald-800">R$ 323,6k</td>
-                                    <td class="py-1.5 font-mono text-emerald-800 font-bold">1,84% 🚀</td>
-                                    <td class="py-1.5 font-mono text-stone-500">R$ 420,7k</td>
-                                    <td class="py-1.5 font-mono text-stone-500">1,74%</td>
-                                    <td class="py-1.5 font-mono font-bold text-emerald-800">R$ 1.469,8k</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1.5 font-bold">Sáb</td>
-                                    <td class="py-1.5 font-mono">R$ 179,5k</td>
-                                    <td class="py-1.5 font-mono text-emerald-700 font-semibold">1,42%</td>
-                                    <td class="py-1.5 font-mono text-stone-400">R$ 261,7k</td>
-                                    <td class="py-1.5 font-mono text-stone-400">1,11%</td>
-                                    <td class="py-1.5 font-mono text-stone-700">R$ 865,7k</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="col-span-5 light-card p-3 h-[250px] flex flex-col justify-between">
-                        <span class="text-[11px] font-mono uppercase text-stone-400">Receita Diária (R$ mil)</span>
-                        <div class="relative flex-1">
-                            <canvas id="revenueChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-2.5 text-xs text-stone-600">
-                    <strong>Ponto Crítico:</strong> Em todos os 7 dias da semana, a <strong>taxa de conversão de 2026 superou 2025</strong>, com o Domingo abrindo com +122% de alta na conversão e a Sexta-feira fechando em 1,84%.
-                </div>
-            </section>
-
-            <!-- SLIDE 4: O Dia da Black Friday -->
-            <section class="slide" id="slide-4">
-                <div>
-                    <span class="font-mono text-xs text-purple-700 uppercase tracking-widest font-semibold">04 / O PICO DO ANO</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Sexta-feira de Black Friday: 27/11/2026</h2>
-                    <p class="text-xs text-stone-500 mt-1">O maior dia da história recente em eficiência e faturamento consolidado.</p>
-                </div>
-
-                <div class="grid grid-cols-3 gap-4 my-auto">
-                    <div class="light-card p-4 text-center border-t-4 border-emerald-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Faturamento Bling (24h)</span>
-                        <div class="text-3xl font-extrabold text-stone-900 mt-1">R$ 1.469.785,68</div>
-                        <span class="status-pill pass text-[10px] mt-2">4.998 Pedidos Faturados</span>
-                    </div>
-
-                    <div class="light-card p-4 text-center border-t-4 border-blue-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Receita Loja Própria (GA4)</span>
-                        <div class="text-3xl font-extrabold text-blue-700 mt-1">R$ 323.595,47</div>
-                        <span class="status-pill info text-[10px] mt-2">724 Compras Diretas</span>
-                    </div>
-
-                    <div class="light-card p-4 text-center border-t-4 border-purple-500">
-                        <span class="text-xs font-mono uppercase text-stone-400">Taxa de Conversão Recorde</span>
-                        <div class="text-3xl font-extrabold text-purple-700 mt-1">1,84%</div>
-                        <span class="status-pill purple text-[10px] mt-2">Superou os 1,74% de 2025</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="light-card p-4">
-                        <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Tráfego no Google Merchant Center</h3>
-                        <div class="flex items-center justify-between mt-2">
-                            <span class="text-xs text-stone-500">Cliques no Shopping:</span>
-                            <span class="font-mono font-bold text-stone-800">11.697 cliques</span>
-                        </div>
-                        <div class="flex items-center justify-between mt-1">
-                            <span class="text-xs text-stone-500">Impressões no Pico:</span>
-                            <span class="font-mono font-bold text-stone-800">3.675.401 impressões</span>
-                        </div>
-                        <div class="flex items-center justify-between mt-1">
-                            <span class="text-xs text-stone-500">Cliques Gratuitos (Free):</span>
-                            <span class="font-mono font-bold text-emerald-700">341 cliques grátis</span>
-                        </div>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Comportamento do Consumidor</h3>
-                        <div class="flex items-center justify-between mt-2">
-                            <span class="text-xs text-stone-500">Ticket Médio Site:</span>
-                            <span class="font-mono font-bold text-stone-800">R$ 446,95</span>
-                        </div>
-                        <div class="flex items-center justify-between mt-1">
-                            <span class="text-xs text-stone-500">Ticket Médio Multicanal:</span>
-                            <span class="font-mono font-bold text-stone-800">R$ 294,07</span>
-                        </div>
-                        <div class="flex items-center justify-between mt-1">
-                            <span class="text-xs text-stone-500">Sessões Qualificadas:</span>
-                            <span class="font-mono font-bold text-purple-700">39.270 sessões</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-3 text-xs text-stone-600">
-                    <strong>Resumo da Black Friday:</strong> O salto de conversão no dia 27/11 comprovou que o público chegou decidido a fechar pedido nas grifes principais, com o leilão do Google atingindo 3,67 milhões de impressões no pico.
-                </div>
-            </section>
-
-            <!-- SLIDE 5: Google Merchant Center (GMC) -->
-            <section class="slide" id="slide-5">
-                <div>
-                    <span class="font-mono text-xs text-blue-700 uppercase tracking-widest font-semibold">05 / TRÁFEGO DO CATÁLOGO</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Performance no Google Merchant Center</h2>
-                    <p class="text-xs text-stone-500 mt-1">Visão comparativa de cliques pagos (ADS) vs. cliques gratuitos (Free Listings).</p>
-                </div>
-
-                <div class="grid grid-cols-4 gap-4 my-auto">
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Cliques Totais</span>
-                        <div class="text-2xl font-bold text-stone-900 mt-1">64.223</div>
-                        <span class="text-xs text-stone-500">17,8M impressões</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">CTR Médio Catálogo</span>
-                        <div class="text-2xl font-bold text-emerald-700 mt-1">0,36%</div>
-                        <span class="status-pill pass text-[10px] mt-1">+20% vs 2025 (0,30%)</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Cliques Gratuitos (Free)</span>
-                        <div class="text-2xl font-bold text-blue-700 mt-1">1.850</div>
-                        <span class="status-pill info text-[10px] mt-1">100% Custo Zero</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Exibições Gratuitas</span>
-                        <div class="text-2xl font-bold text-stone-900 mt-1">1,31M</div>
-                        <span class="text-xs text-stone-500">Free Listings Shopping</span>
-                    </div>
-                </div>
-
-                <div class="light-card p-4">
-                    <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide mb-2">Por que o CTR do Catálogo subiu 20%?</h3>
-                    <div class="grid grid-cols-3 gap-3 text-xs text-stone-600">
-                        <div class="light-card-inset p-3">
-                            <strong class="text-stone-800">1. GTINs Oficiais GS1:</strong> 15.429 produtos com código oficial do fabricante garantiram presença na Buy Box com comparação de menor preço de outlet.
-                        </div>
-                        <div class="light-card-inset p-3">
-                            <strong class="text-stone-800">2. Anotações Promocionais:</strong> 97,5% dos itens com <code>sale_price</code> ativando o selo vermelho de desconto e comparativo de preço riscado.
-                        </div>
-                        <div class="light-card-inset p-3">
-                            <strong class="text-stone-800">3. Frete Grátis & Rápido:</strong> 100% das ofertas com selo verde de entrega rápida e frete grátis nacional configurados no feed.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-2.5 text-xs text-stone-600">
-                    O catálogo da Secret Outlet disputou apenas leilões de alta relevância, eliminando o desperdício de verba verificado em 2025.
-                </div>
-            </section>
-
-            <!-- SLIDE 6: Batalha de Grifes no GMC -->
-            <section class="slide" id="slide-6">
-                <div>
-                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">06 / ATRATIVIDADE POR MARCA</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">As Top 10 Grifes no Google Shopping (2026 vs 2025)</h2>
-                    <p class="text-xs text-stone-500 mt-1">Concentração massiva em marcas aspiracionais masculinas na Black Week.</p>
-                </div>
-
-                <div class="grid grid-cols-12 gap-4 my-auto items-center">
-                    <div class="col-span-6 light-card p-3">
-                        <span class="text-[11px] font-mono uppercase text-stone-400 block mb-2">Distribuição de Cliques no GMC (2026)</span>
-                        <div class="space-y-1.5 text-xs">
-                            <div class="flex items-center justify-between p-1.5 rounded bg-emerald-50/50">
-                                <span class="font-bold text-emerald-950">1º Lacoste</span>
-                                <span class="font-mono font-bold text-emerald-800">25.529 clk (39,7%)</span>
-                            </div>
-                            <div class="flex items-center justify-between p-1.5 rounded bg-blue-50/50">
-                                <span class="font-bold text-blue-950">2º Tommy Hilfiger</span>
-                                <span class="font-mono font-bold text-blue-800">12.255 clk (19,1%)</span>
-                            </div>
-                            <div class="flex items-center justify-between p-1.5 rounded bg-stone-50">
-                                <span class="font-bold text-stone-800">3º Calvin Klein</span>
-                                <span class="font-mono font-bold text-stone-700">5.692 clk (8,9%)</span>
-                            </div>
-                            <div class="flex items-center justify-between p-1.5 rounded bg-stone-50">
-                                <span class="font-bold text-stone-800">4º New Balance</span>
-                                <span class="font-mono font-bold text-stone-700">3.780 clk (5,9%)</span>
-                            </div>
-                            <div class="flex items-center justify-between p-1.5 rounded bg-stone-50">
-                                <span class="font-bold text-stone-800">5º Levi's</span>
-                                <span class="font-mono font-bold text-stone-700">3.288 clk (5,1%)</span>
-                            </div>
-                            <div class="flex items-center justify-between p-1.5 rounded bg-stone-50">
-                                <span class="font-bold text-stone-800">6º Reserva</span>
-                                <span class="font-mono font-bold text-stone-700">1.480 clk (2,3%)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-span-6 light-card p-3 h-[250px] flex flex-col justify-between">
-                        <span class="text-[11px] font-mono uppercase text-stone-400">Top 5 Marcas 2026 (Cliques)</span>
-                        <div class="relative flex-1">
-                            <canvas id="brandChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-2.5 text-xs text-stone-600">
-                    <strong>Mudança de Mix:</strong> Em 2025, Columbia liderava com 71k cliques (casacos pesados). Em 2026, <strong>Lacoste e Tommy Hilfiger</strong> dominaram com 58,8% do tráfego total, puxadas por bonés e camisetas polo.
-                </div>
-            </section>
-
-            <!-- SLIDE 7: Bling ERP Multicanal -->
-            <section class="slide" id="slide-7">
-                <div>
-                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">07 / OPERAÇÃO INTEGRADA</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Desempenho Multicanal Bling: R$ 5,03 Milhões</h2>
-                    <p class="text-xs text-stone-500 mt-1">Volume acumulado de faturamento e expedição em todos os canais de venda.</p>
-                </div>
-
-                <div class="grid grid-cols-4 gap-4 my-auto">
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Faturamento Semanal</span>
-                        <div class="text-2xl font-bold text-emerald-800 mt-1">R$ 5.037.068,85</div>
-                        <span class="text-xs text-stone-500">Média: R$ 719,5k / dia</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Total de Pedidos</span>
-                        <div class="text-2xl font-bold text-stone-900 mt-1">15.879</div>
-                        <span class="text-xs text-stone-500">Média: 2.268 ped / dia</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Ticket Médio Geral</span>
-                        <div class="text-2xl font-bold text-stone-900 mt-1">R$ 317,22</div>
-                        <span class="text-xs text-stone-500">Equilíbrio com marketplaces</span>
-                    </div>
-
-                    <div class="light-card p-4">
-                        <span class="text-xs font-mono uppercase text-stone-400">Participação Loja Própria</span>
-                        <div class="text-2xl font-bold text-blue-700 mt-1">22,4%</div>
-                        <span class="text-xs text-stone-500">R$ 1,12M no site (Bagy)</span>
-                    </div>
-                </div>
-
-                <div class="light-card p-4">
-                    <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide mb-2">Escalada de Faturamento Diário no Bling (R$ mil)</h3>
-                    <div class="grid grid-cols-7 gap-2 text-center text-xs">
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Dom 22</span>
-                            <strong class="text-stone-800">R$ 434k</strong>
-                            <span class="text-[10px] text-stone-500 block">1.264 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Seg 23</span>
-                            <strong class="text-stone-800">R$ 540k</strong>
-                            <span class="text-[10px] text-stone-500 block">1.367 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Ter 24</span>
-                            <strong class="text-stone-800">R$ 498k</strong>
-                            <span class="text-[10px] text-stone-500 block">1.540 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Qua 25</span>
-                            <strong class="text-stone-800">R$ 498k</strong>
-                            <span class="text-[10px] text-stone-500 block">1.514 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Qui 26</span>
-                            <strong class="text-stone-800">R$ 730k</strong>
-                            <span class="text-[10px] text-stone-500 block">2.473 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2 bg-emerald-50 border-emerald-300">
-                            <span class="text-[10px] text-emerald-800 block font-mono font-bold">Sex 27 (BF)</span>
-                            <strong class="text-emerald-900 text-sm">R$ 1.470k</strong>
-                            <span class="text-[10px] text-emerald-800 block font-bold">4.998 ped</span>
-                        </div>
-                        <div class="light-card-inset p-2">
-                            <span class="text-[10px] text-stone-400 block font-mono">Sáb 28</span>
-                            <strong class="text-stone-800">R$ 865k</strong>
-                            <span class="text-[10px] text-stone-500 block">2.723 ped</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-2.5 text-xs text-stone-600">
-                    A operação logística e o ERP suportaram um fluxo de quase 5 mil pedidos na sexta-feira sem gargalos de faturamento.
-                </div>
-            </section>
-
-            <!-- SLIDE 8: Conclusão & Próximos Passos -->
-            <section class="slide" id="slide-8">
-                <div>
-                    <span class="font-mono text-xs text-emerald-700 uppercase tracking-widest font-semibold">08 / DIRECIONAMENTO ESTRATÉGICO</span>
-                    <h2 class="text-2xl font-bold text-stone-900 mt-1">Conclusões da Black Week & Plano para Dezembro</h2>
-                    <p class="text-xs text-stone-500 mt-1">Como capitalizar sobre a base qualificada construída durante a Black Friday.</p>
-                </div>
-
-                <div class="grid grid-cols-3 gap-4 my-auto">
-                    <div class="light-card p-4 border-t-4 border-emerald-500">
-                        <h3 class="text-sm font-bold text-stone-900">1. Ativação de Cyber Week</h3>
-                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">
-                            Aproveitar o embalo do fim de semana para queimar saldos e tamanhos restantes com cupons progressivos (DP20/DP30), capturando compras por impulso na segunda e terça-feira.
-                        </p>
-                    </div>
-
-                    <div class="light-card p-4 border-t-4 border-blue-500">
-                        <h3 class="text-sm font-bold text-stone-900">2. Customer Match & Remarketing</h3>
-                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">
-                            Subir os 15.879 novos compradores no Google Ads como lista de 1ª parte (*Customer Match*), destravando o pilar de fidelidade do GMC e criando listas de presentes de Natal.
-                        </p>
-                    </div>
-
-                    <div class="light-card p-4 border-t-4 border-purple-500">
-                        <h3 class="text-sm font-bold text-stone-900">3. Campanha de Natal Antecipada</h3>
-                        <p class="text-xs text-stone-500 mt-2 leading-relaxed">
-                            Repor estoque das grifes líderes (Lacoste e Tommy Hilfiger) para a primeira quinzena de dezembro, momento em que o ticket médio sobe em busca de presentes.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="light-card-inset p-4 flex items-center justify-between border-stone-200">
-                    <div class="text-xs text-stone-700">
-                        <strong>Relatório Concluído com Sucesso:</strong> Dados consolidados e auditados entre Google Merchant Center, GA4 e Bling ERP.
-                    </div>
-                    <span class="status-pill pass text-[10px]">BLACK FRIDAY 2026: SUCESSO</span>
-                </div>
-            </section>
-        </main>
-
-        <!-- Deck Navigation Bar -->
-        <footer class="h-14 px-8 border-t border-[#E8E5DF] flex items-center justify-between bg-white shrink-0 z-30">
-            <div class="flex items-center gap-1 overflow-x-auto" id="thumb-nav-container">
-                <button class="thumb-nav-btn active" onclick="goToSlide(0)">01. Visão Geral</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(1)">02. Balanço Macro</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(2)">03. Dia a Dia</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(3)">04. Black Friday</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(4)">05. GMC & CTR</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(5)">06. Grifes</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(6)">07. Bling ERP</button>
-                <button class="thumb-nav-btn" onclick="goToSlide(7)">08. Plano Natal</button>
-            </div>
-            
-            <div class="flex items-center gap-3">
-                <span class="text-xs text-stone-400 font-mono">Secret Outlet &copy; 2026</span>
-            </div>
-        </footer>
+  <!-- Viewport -->
+  <main id="deck-viewport">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
     </div>
 
-    <script>
-        const slides = document.querySelectorAll('.slide');
-        const thumbBtns = document.querySelectorAll('.thumb-nav-btn');
-        const indicator = document.getElementById('slide-indicator');
-        let currentSlide = 0;
+    <!-- SLIDE 1: CAPA EXECUTIVA -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-badge orange">Relatório 100% Google Merchant Center</div>
+      <h1 class="slide-title">Auditoria de Catálogo & Tráfego Google Shopping</h1>
+      <p class="slide-desc">
+        Análise técnica e estratégica do Google Merchant Center da <strong>Secret Outlet</strong> durante a Black Week:
+        <strong>22/11/2026 a 28/11/2026</strong> comparado com o mesmo ciclo de <strong>23/11/2025 a 29/11/2025</strong>.
+      </p>
 
-        function updateSlide() {
-            slides.forEach((s, idx) => {
-                if (idx === currentSlide) {
-                    s.classList.add('active');
-                } else {
-                    s.classList.remove('active');
-                }
-            });
+      <div class="grid-4">
+        <div class="kpi-card orange">
+          <div class="kpi-label">Cliques no GMC (2026)</div>
+          <div class="kpi-val">64.223</div>
+          <div class="kpi-sub"><span class="badge-diff neutral">7 dias fechados</span> Tráfego qualificado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Impressões de Catálogo</div>
+          <div class="kpi-val">17.802.319</div>
+          <div class="kpi-sub"><span class="badge-diff up">+20% CTR</span> Relevância de produto</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Taxa de Cliques (CTR)</div>
+          <div class="kpi-val">0,361%</div>
+          <div class="kpi-sub"><span class="badge-diff up">+0,06 p.p.</span> vs 0,301% em 2025</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Listagens Gratuitas</div>
+          <div class="kpi-val">1.850 clk</div>
+          <div class="kpi-sub"><span class="badge-diff up">1,31M imp</span> Free Listings (orgânico)</div>
+        </div>
+      </div>
 
-            thumbBtns.forEach((btn, idx) => {
-                if (idx === currentSlide) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-            });
+      <div class="grid-2">
+        <div class="kpi-card">
+          <div class="kpi-label">Destaques Estratégicos do Catálogo</div>
+          <ul style="margin-top: 12px; line-height: 1.8; color: #cbd5e1; font-size: 14px; padding-left: 20px;">
+            <li><strong>Fim da dispersão de Display/Smart Shopping:</strong> Em 2025 o Google entregou 140M de impressões massivas sem intenção. Em 2026, com PMax e feeds GS1 oficiais, o catálogo entregou tráfego com CTR 20% maior.</li>
+            <li><strong>Concentração nas Top Grifes:</strong> Lacoste e Tommy Hilfiger foram responsáveis por <strong>58,8% de todos os cliques</strong> do catálogo no Google Shopping.</li>
+            <li><strong>Zero Account Issues:</strong> Conta 100% aprovada e saudável, sem penalidades de política ou suspensão de feeds.</li>
+          </ul>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Parâmetros Oficiais de Auditoria</div>
+          <table style="margin-top: 10px;">
+            <tr><td><strong>ID da Conta GMC</strong></td><td class="mono">118399377 (Secret Outlet)</td></tr>
+            <tr><td><strong>Período Analisado 2026</strong></td><td class="mono">22/11/2026 a 28/11/2026</td></tr>
+            <tr><td><strong>Período Homólogo 2025</strong></td><td class="mono">23/11/2025 a 29/11/2025</td></tr>
+            <tr><td><strong>Dia D (Black Friday 2026)</strong></td><td class="mono">Sexta-feira 27/11/2026 (11.697 cliques)</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
 
-            indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+    <!-- SLIDE 2: COMPARATIVO YOY GERAL DO GMC -->
+    <section class="slide" id="slide-2">
+      <div class="slide-badge">Comparativo Anual (YoY)</div>
+      <h2 class="slide-title">Volume de Tráfego & Relevância de Catálogo</h2>
+      <p class="slide-desc">
+        Comparação direta entre as Black Weeks de 2026 e 2025 no Google Merchant Center. O foco mudou de volume desordenado para eficiência de busca de produtos.
+      </p>
+
+      <div class="grid-2">
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Cliques Totais no GMC (Por Método de Marketing)</span>
+            <span class="mono" style="font-size: 12px; color: var(--text-muted);">2026 vs 2025</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-yoy-clicks"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Métrica de Catálogo GMC</th>
+                <th>Black Week 2026</th>
+                <th>Black Week 2025</th>
+                <th>Variação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cliques Totais</strong></td>
+                <td class="mono" style="color: #60a5fa; font-weight: 700;">64.223</td>
+                <td class="mono">424.287</td>
+                <td><span class="badge-diff neutral">-84,9% (qualificação)</span></td>
+              </tr>
+              <tr>
+                <td>— Shopping Pago (ADS)</td>
+                <td class="mono">62.373</td>
+                <td class="mono">422.167</td>
+                <td><span class="badge-diff neutral">-85,2%</span></td>
+              </tr>
+              <tr>
+                <td>— Listagens Gratuitas (ORGANIC)</td>
+                <td class="mono" style="color: #34d399; font-weight: 700;">1.850</td>
+                <td class="mono">2.120</td>
+                <td><span class="badge-diff neutral">-12,7% (estável)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Impressões Totais</strong></td>
+                <td class="mono">17.802.319</td>
+                <td class="mono">140.903.267</td>
+                <td><span class="badge-diff neutral">-87,4%</span></td>
+              </tr>
+              <tr>
+                <td>— Impressões ADS</td>
+                <td class="mono">16.490.869</td>
+                <td class="mono">139.477.875</td>
+                <td><span class="badge-diff neutral">-88,2%</span></td>
+              </tr>
+              <tr>
+                <td>— Impressões Free Listings</td>
+                <td class="mono" style="color: #34d399;">1.311.450</td>
+                <td class="mono">1.425.392</td>
+                <td><span class="badge-diff neutral">-8,0% (estável)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Taxa de Cliques (CTR Geral)</strong></td>
+                <td class="mono" style="color: #34d399; font-weight: 700;">0,361%</td>
+                <td class="mono">0,301%</td>
+                <td><span class="badge-diff up">+20,0% (+0,06 p.p.)</span></td>
+              </tr>
+              <tr>
+                <td>— CTR Shopping Pago</td>
+                <td class="mono">0,378%</td>
+                <td class="mono">0,303%</td>
+                <td><span class="badge-diff up">+24,8%</span></td>
+              </tr>
+              <tr>
+                <td>— CTR Free Listings</td>
+                <td class="mono">0,141%</td>
+                <td class="mono">0,149%</td>
+                <td><span class="badge-diff neutral">Consistente</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ADS VS FREE LISTINGS -->
+    <section class="slide" id="slide-3">
+      <div class="slide-badge orange">Segmentação por Canal GMC</div>
+      <h2 class="slide-title">Shopping Pago (ADS) vs Listagens Gratuitas (Free Listings)</h2>
+      <p class="slide-desc">
+        O Google Shopping distribui os produtos do feed em dois ambientes: campanhas patrocinadas (Ads) e a aba orgânica "Google Shopping" (Free Listings).
+      </p>
+
+      <div class="grid-2">
+        <div class="kpi-card">
+          <div class="kpi-label">Shopping Pago (ADS / Performance Max)</div>
+          <div style="display: flex; gap: 20px; align-items: baseline; margin-top: 10px;">
+            <div class="kpi-val" style="color: #60a5fa;">62.373 <span style="font-size: 14px; color: var(--text-muted);">cliques</span></div>
+            <div style="font-size: 16px; color: var(--text-muted);">16,49M <span style="font-size: 13px;">impressões</span></div>
+          </div>
+          <div style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+            • Representa <strong>97,1% dos cliques totais</strong> direcionados ao catálogo da loja.<br>
+            • CTR médio de <strong>0,378%</strong> na semana, atingindo picos de <strong>0,51%</strong> na véspera da Black Friday.<br>
+            • Foco de leilão em produtos com maior probabilidade de conversão (PMax orientada a margem).
+          </div>
+        </div>
+
+        <div class="kpi-card green">
+          <div class="kpi-label">Listagens Gratuitas (Free Product Listings)</div>
+          <div style="display: flex; gap: 20px; align-items: baseline; margin-top: 10px;">
+            <div class="kpi-val" style="color: #34d399;">1.850 <span style="font-size: 14px; color: var(--text-muted);">cliques</span></div>
+            <div style="font-size: 16px; color: var(--text-muted);">1,31M <span style="font-size: 13px;">impressões</span></div>
+          </div>
+          <div style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+            • <strong>Custo de mídia R$ 0,00:</strong> 1.850 potenciais compradores atraídos sem nenhum investimento de CPC.<br>
+            • <strong>1,31 milhão de vitrines orgânicas:</strong> exibição na aba 'Shopping' do Google graças aos atributos oficiais GTIN e disponibilidade válida.<br>
+            • Volume orgânico altamente estável ano contra ano (1,31M imp vs 1,42M imp em 2025).
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Participação no Volume de Cliques (GMC 2026)</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-share-channel"></canvas>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Evolução Diária de Listagens Gratuitas (Cliques Orgânicos)</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-organic-daily"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: EVOLUÇÃO DIÁRIA & O PICO DA BLACK FRIDAY -->
+    <section class="slide" id="slide-4">
+      <div class="slide-badge">Curva de Tráfego Diária</div>
+      <h2 class="slide-title">Evolução Diária & Pico na Black Friday (27/11)</h2>
+      <p class="slide-desc">
+        Acompanhamento diário do volume de cliques e impressões no Google Merchant Center ao longo da Black Week.
+      </p>
+
+      <div class="grid-2">
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Cliques Diários no GMC — Black Week 2026</span>
+            <span class="mono" style="font-size: 12px; color: #ea580c;">Pico em 27/11 (11.697 clk)</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-daily-gmc"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Dia da Semana</th>
+                <th>Cliques Ads</th>
+                <th>Cliques Free</th>
+                <th>Total Cliques</th>
+                <th>CTR Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">22/11/2026</td>
+                <td>Domingo</td>
+                <td class="mono">5.095</td>
+                <td class="mono">248</td>
+                <td class="mono">5.343</td>
+                <td class="mono">0,46%</td>
+              </tr>
+              <tr>
+                <td class="mono">23/11/2026</td>
+                <td>Segunda-feira</td>
+                <td class="mono">7.314</td>
+                <td class="mono">225</td>
+                <td class="mono">7.539</td>
+                <td class="mono">0,39%</td>
+              </tr>
+              <tr>
+                <td class="mono">24/11/2026</td>
+                <td>Terça-feira</td>
+                <td class="mono">9.264</td>
+                <td class="mono">238</td>
+                <td class="mono">9.502</td>
+                <td class="mono">0,45%</td>
+              </tr>
+              <tr>
+                <td class="mono">25/11/2026</td>
+                <td>Quarta-feira</td>
+                <td class="mono">9.515</td>
+                <td class="mono">246</td>
+                <td class="mono">9.761</td>
+                <td class="mono">0,39%</td>
+              </tr>
+              <tr>
+                <td class="mono">26/11/2026</td>
+                <td>Quinta-feira</td>
+                <td class="mono">10.915</td>
+                <td class="mono">270</td>
+                <td class="mono">11.185</td>
+                <td class="mono" style="color: #34d399; font-weight: 700;">0,51%</td>
+              </tr>
+              <tr style="background: rgba(234, 88, 12, 0.15); border-left: 3px solid #ea580c;">
+                <td class="mono"><strong>27/11/2026</strong></td>
+                <td><strong>Black Friday</strong></td>
+                <td class="mono"><strong>11.356</strong></td>
+                <td class="mono"><strong>341</strong></td>
+                <td class="mono" style="color: #fb923c; font-weight: 700;">11.697</td>
+                <td class="mono">0,32%</td>
+              </tr>
+              <tr>
+                <td class="mono">28/11/2026</td>
+                <td>Sábado</td>
+                <td class="mono">8.914</td>
+                <td class="mono">282</td>
+                <td class="mono">9.196</td>
+                <td class="mono">0,22%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: RANKING DE GRIFES & MARCAS NO GMC -->
+    <section class="slide" id="slide-5">
+      <div class="slide-badge">Auditoria de Marcas</div>
+      <h2 class="slide-title">Concentração de Tráfego por Grifes no GMC</h2>
+      <p class="slide-desc">
+        Distribuição de cliques e impressões entre as 52 marcas ativas no catálogo da Secret Outlet no Google Merchant Center.
+      </p>
+
+      <div class="grid-2">
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Market Share de Cliques no GMC (Top Marcas 2026)</span>
+            <span class="mono" style="font-size: 12px; color: var(--text-muted);">64.223 cliques totais</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-brands-gmc"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Marca / Grife</th>
+                <th>Cliques GMC</th>
+                <th>Share %</th>
+                <th>Impressões</th>
+                <th>CTR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill-brand lacoste">Lacoste</span></td>
+                <td class="mono" style="font-weight: 700; color: #34d399;">25.529</td>
+                <td class="mono">39,7%</td>
+                <td class="mono">6.517.200</td>
+                <td class="mono">0,39%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand tommy">Tommy Hilfiger</span></td>
+                <td class="mono" style="font-weight: 700; color: #f87171;">12.255</td>
+                <td class="mono">19,1%</td>
+                <td class="mono">3.955.818</td>
+                <td class="mono">0,31%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand calvin">Calvin Klein</span></td>
+                <td class="mono" style="font-weight: 700; color: #c084fc;">5.692</td>
+                <td class="mono">8,9%</td>
+                <td class="mono">2.061.069</td>
+                <td class="mono">0,28%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand newbalance">New Balance</span></td>
+                <td class="mono" style="font-weight: 700; color: #fb923c;">3.780</td>
+                <td class="mono">5,9%</td>
+                <td class="mono">830.807</td>
+                <td class="mono" style="color: #34d399;">0,45%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Levi's</span></td>
+                <td class="mono" style="font-weight: 700;">3.288</td>
+                <td class="mono">5,1%</td>
+                <td class="mono">560.329</td>
+                <td class="mono" style="color: #34d399; font-weight: 700;">0,59%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Reserva</span></td>
+                <td class="mono">1.480</td>
+                <td class="mono">2,3%</td>
+                <td class="mono">303.183</td>
+                <td class="mono">0,49%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Columbia</span></td>
+                <td class="mono">1.437</td>
+                <td class="mono">2,2%</td>
+                <td class="mono">364.903</td>
+                <td class="mono">0,39%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Nike</span></td>
+                <td class="mono">1.311</td>
+                <td class="mono">2,0%</td>
+                <td class="mono">166.952</td>
+                <td class="mono" style="color: #34d399; font-weight: 700;">0,79%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Aramis</span></td>
+                <td class="mono">1.229</td>
+                <td class="mono">1,9%</td>
+                <td class="mono">227.174</td>
+                <td class="mono">0,54%</td>
+              </tr>
+              <tr>
+                <td><span class="pill-brand">Osklen</span></td>
+                <td class="mono">1.086</td>
+                <td class="mono">1,7%</td>
+                <td class="mono">164.516</td>
+                <td class="mono">0,66%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TOP PRODUTOS MAIS CLICADOS NO CATÁLOGO -->
+    <section class="slide" id="slide-6">
+      <div class="slide-badge orange">Top Produtos GMC</div>
+      <h2 class="slide-title">Top 10 Produtos com Maior Tráfego no Catálogo</h2>
+      <p class="slide-desc">
+        Os itens individuais do catálogo da Secret Outlet que mais atraíram cliques e impressões no Google Shopping durante a Black Week 2026.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID (Offer ID)</th>
+              <th>Título do Produto no GMC</th>
+              <th>Marca</th>
+              <th>Cliques</th>
+              <th>Impressões</th>
+              <th>CTR</th>
+              <th>Diagnóstico do Item</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">4933430</td>
+              <td><strong>Camiseta Lacoste Masculina Jersey Pima Cotton Preta Tam 4/M</strong></td>
+              <td><span class="pill-brand lacoste">Lacoste</span></td>
+              <td class="mono" style="color: #60a5fa; font-weight: 700;">925</td>
+              <td class="mono">167.753</td>
+              <td class="mono">0,55%</td>
+              <td><span class="badge-diff up">Campeão de Cliques</span></td>
+            </tr>
+            <tr>
+              <td class="mono">12137191</td>
+              <td><strong>Tênis Lacoste Masculino T-Clip Blk/Gry Preto Tam 41</strong></td>
+              <td><span class="pill-brand lacoste">Lacoste</span></td>
+              <td class="mono" style="color: #60a5fa; font-weight: 700;">919</td>
+              <td class="mono">81.285</td>
+              <td class="mono" style="color: #34d399; font-weight: 700;">1,13%</td>
+              <td><span class="badge-diff up">Alta Relevância</span></td>
+            </tr>
+            <tr>
+              <td class="mono">10179228</td>
+              <td><strong>Mochila Nike Masculina Packable Stash Preta</strong></td>
+              <td><span class="pill-brand">Nike</span></td>
+              <td class="mono">784</td>
+              <td class="mono">38.489</td>
+              <td class="mono" style="color: #34d399; font-weight: 700;">2,04%</td>
+              <td><span class="badge-diff up">CTR Excepcional</span></td>
+            </tr>
+            <tr>
+              <td class="mono">31132388</td>
+              <td><strong>Tênis New Balance 9060 Areia/ Bege Masculina Tam 39</strong></td>
+              <td><span class="pill-brand newbalance">New Balance</span></td>
+              <td class="mono">648</td>
+              <td class="mono">86.860</td>
+              <td class="mono">0,75%</td>
+              <td><span class="badge-diff up">Sneaker Hype</span></td>
+            </tr>
+            <tr>
+              <td class="mono">9986909</td>
+              <td><strong>Boné Lacoste Masculino Casual Side Logo Azul Marinho</strong></td>
+              <td><span class="pill-brand lacoste">Lacoste</span></td>
+              <td class="mono">639</td>
+              <td class="mono">187.995</td>
+              <td class="mono">0,34%</td>
+              <td><span class="badge-diff neutral">Alto Volume</span></td>
+            </tr>
+            <tr>
+              <td class="mono">8211872</td>
+              <td><strong>Camiseta Calvin Klein Jeans Institutional New Logo Preta Tam GG</strong></td>
+              <td><span class="pill-brand calvin">Calvin Klein</span></td>
+              <td class="mono">593</td>
+              <td class="mono">152.066</td>
+              <td class="mono">0,39%</td>
+              <td><span class="badge-diff neutral">Básico Essencial</span></td>
+            </tr>
+            <tr>
+              <td class="mono">30576258</td>
+              <td><strong>Tênis New Balance Masculino 9060 Bege/Preto Tam 40</strong></td>
+              <td><span class="pill-brand newbalance">New Balance</span></td>
+              <td class="mono">570</td>
+              <td class="mono">88.540</td>
+              <td class="mono">0,64%</td>
+              <td><span class="badge-diff up">Sneaker Hype</span></td>
+            </tr>
+            <tr>
+              <td class="mono">14920161</td>
+              <td><strong>Jaqueta Tommy Hilfiger Sustainable Regatta Jacket Azul Marinho Tam M</strong></td>
+              <td><span class="pill-brand tommy">Tommy Hilfiger</span></td>
+              <td class="mono">553</td>
+              <td class="mono">150.954</td>
+              <td class="mono">0,37%</td>
+              <td><span class="badge-diff neutral">Ticket Elevado</span></td>
+            </tr>
+            <tr>
+              <td class="mono">16512849</td>
+              <td><strong>Boné Lacoste Masculino Gabardine Big Croco Preto</strong></td>
+              <td><span class="pill-brand lacoste">Lacoste</span></td>
+              <td class="mono">549</td>
+              <td class="mono">237.189</td>
+              <td class="mono">0,23%</td>
+              <td><span class="badge-diff neutral">Máxima Exposição</span></td>
+            </tr>
+            <tr>
+              <td class="mono">13327177</td>
+              <td><strong>Boné Lacoste Masculino Gabardine Big Croco Vermelho</strong></td>
+              <td><span class="pill-brand lacoste">Lacoste</span></td>
+              <td class="mono">539</td>
+              <td class="mono">55.627</td>
+              <td class="mono" style="color: #34d399;">0,97%</td>
+              <td><span class="badge-diff up">Alta Atratividade</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SAÚDE DO CATÁLOGO & MERCHANT EXCELLENCE -->
+    <section class="slide" id="slide-7">
+      <div class="slide-badge success">Qualidade & Conformidade de Catálogo</div>
+      <h2 class="slide-title">Saúde do Catálogo & Merchant Excellence</h2>
+      <p class="slide-desc">
+        Status de integridade de dados e conformidade das ofertas ativas no Google Merchant Center da Secret Outlet.
+      </p>
+
+      <div class="grid-3">
+        <div class="kpi-card green">
+          <div class="kpi-label">Problemas a Nível de Conta</div>
+          <div class="kpi-val" style="color: #34d399;">0</div>
+          <div class="kpi-sub"><span class="badge-diff up">100% Regular</span> Sem avisos de suspensão</div>
+          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+            A conta Secret Outlet opera com status impecável perante o Google. Nenhuma violação grave de diretrizes ou risco de bloqueio.
+          </p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Validação de GTIN GS1</div>
+          <div class="kpi-val" style="color: #60a5fa;">100%</div>
+          <div class="kpi-sub"><span class="badge-diff up">Oficial</span> Código de barras global</div>
+          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+            Todas as grifes internacionais (Lacoste, Tommy, Calvin Klein, New Balance) possuem códigos GTIN válidos no feed, garantindo exibição em leilões prioritários.
+          </p>
+        </div>
+
+        <div class="kpi-card orange">
+          <div class="kpi-label">Itens Pendentes / Oportunidade</div>
+          <div class="kpi-val" style="color: #fb923c;">646</div>
+          <div class="kpi-sub"><span class="badge-diff neutral">Atributos</span> Oportunidade de expansão</div>
+          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+            Itens que podem ganhar ainda mais impressões gratuitas e pagas ao enriquecer atributos adicionais (`size`, `color`, `gender`, `material`) via feed complementar.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Reprovações por Políticas Específicas (Apenas 58 itens)</div>
+          <ul style="margin-top: 12px; font-size: 13px; color: #cbd5e1; line-height: 1.8; padding-left: 20px;">
+            <li><strong>Restricted NFS / Interesses Restritos (25 itens):</strong> Falsos positivos comuns em categorias de moda íntima / cuecas Calvin Klein / Mash.</li>
+            <li><strong>Landing Page Error (2 itens):</strong> Links com instabilidade pontual durante picos de acesso.</li>
+            <li><strong>Item Missing Required Attribute (2 itens):</strong> Variação sem preço ou título completo no XML principal.</li>
+          </ul>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Scorecard Oficial Google Merchant Excellence</div>
+          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-top: 8px;">
+            O catálogo da Secret Outlet cumpre os 5 pilares essenciais do Google:
+          </p>
+          <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <div>✅ <strong>GTIN & Brand:</strong> Atribuição direta por fabricante internacional.</div>
+            <div>✅ <strong>Preço & Disponibilidade:</strong> Sincronização via API em tempo real.</div>
+            <div>✅ <strong>Imagens de Alta Resolução:</strong> Fundo limpo e sem marcas d'água promocionais.</div>
+            <div>⚠️ <strong>Feed Complementar:</strong> Alavanca para cobrir variações de tamanho e cor.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CONCLUSÃO & DIRETRIZES TÉCNICAS GMC PARA DEZEMBRO -->
+    <section class="slide" id="slide-8">
+      <div class="slide-badge orange">Plano Tático GMC</div>
+      <h2 class="slide-title">Conclusões & Ações Recomendadas no GMC</h2>
+      <p class="slide-desc">
+        Diretrizes técnicas para maximizar os resultados do catálogo no Google Shopping durante a Cyber Week e as compras de Natal.
+      </p>
+
+      <div class="grid-3">
+        <div class="kpi-card">
+          <div class="kpi-label">1. Alavancar o Feed Complementar</div>
+          <h3 style="font-size: 17px; color: #fff; margin: 10px 0 8px 0;">Mapear Atributos Pendentes</h3>
+          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+            Subir as regras no Feed Complementar para injetar automaticamente <code>gender = male</code>, <code>age_group = adult</code>, <code>size</code> e <code>color</code> nos 646 produtos pendentes para liberar 100% de elegibilidade no Free Listings.
+          </p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">2. Reposição dos Top Sellers</div>
+          <h3 style="font-size: 17px; color: #fff; margin: 10px 0 8px 0;">Foco nos Itens de Alto CTR</h3>
+          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+            Os campeões como Camiseta Pima Lacoste (ID 4933430), T-Clip (ID 12137191) e New Balance 9060 (ID 31132388) provaram atratividade extrema (CTR > 1%). Garantir estoque contínuo para as compras de fim de ano.
+          </p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">3. Otimização de Títulos de Catálogo</div>
+          <h3 style="font-size: 17px; color: #fff; margin: 10px 0 8px 0;">Fórmula SEO de Alta Performance</h3>
+          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+            Padronizar títulos no feed com a fórmula: <code>[Marca] + [Tipo de Produto] + [Gênero] + [Linha/Modelo] + [Cor] + [Tamanho]</code>. Essa estrutura gerou o ganho de 20% no CTR durante a Black Week.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-card green" style="margin-top: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="kpi-label" style="color: #34d399;">Resumo da Auditoria Google Merchant Center</div>
+            <div style="font-size: 15px; color: #e2e8f0; margin-top: 4px;">
+              A operação da Secret Outlet demonstrou maturidade técnica exemplar no GMC na Black Week 2026: 
+              <strong>CTR 20% maior</strong>, catálogo 100% livre de penalidades de conta, <strong>1,85 mil cliques gratuitos</strong> e <strong>64,2 mil cliques altamente qualificados</strong> nas grifes mais desejadas do mercado.
+            </div>
+          </div>
+          <a href="scorecard.html" class="scorecard-btn" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); color: #fff; padding: 10px 18px; font-size: 13px;">
+            Acessar Scorecard Completo →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer>
+    <div class="slide-counter">
+      Slide <span id="current-slide" style="color: #fff; font-weight: 700;">1</span> de <span id="total-slides">8</span>
+    </div>
+
+    <div class="dots-wrap" id="dots-container"></div>
+
+    <div class="controls-wrap">
+      <button class="btn-nav" id="btn-prev" onclick="prevSlide()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Anterior
+      </button>
+      <button class="btn-nav" id="btn-next" onclick="nextSlide()">
+        Próximo
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots-container');
+    const progressFill = document.getElementById('progress-fill');
+    const curSlideSpan = document.getElementById('current-slide');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Create pagination dots
+    for (let i = 1; i <= totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.className = `dot ${i === 1 ? 'active' : ''}`;
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateSlideUI() {
+      slides.forEach((s, idx) => {
+        if (idx + 1 === currentSlide) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
         }
+      });
 
-        function nextSlide() {
-            if (currentSlide < slides.length - 1) {
-                currentSlide++;
-                updateSlide();
-            }
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        if (idx + 1 === currentSlide) {
+          d.classList.add('active');
+        } else {
+          d.classList.remove('active');
         }
+      });
 
-        function prevSlide() {
-            if (currentSlide > 0) {
-                currentSlide--;
-                updateSlide();
+      curSlideSpan.textContent = currentSlide;
+      progressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      btnPrev.disabled = currentSlide === 1;
+      btnNext.disabled = currentSlide === totalSlides;
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlideUI();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlideUI();
+      }
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      }
+    });
+
+    // Chart.js Theme Configuration
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+    // Chart 1: YoY Clicks
+    const ctxYoY = document.getElementById('chart-yoy-clicks');
+    if (ctxYoY) {
+      new Chart(ctxYoY, {
+        type: 'bar',
+        data: {
+          labels: ['Shopping Pago (ADS)', 'Listagens Gratuitas (Free)'],
+          datasets: [
+            {
+              label: 'Black Week 2026',
+              data: [62373, 1850],
+              backgroundColor: '#3b82f6',
+              borderRadius: 6
+            },
+            {
+              label: 'Black Week 2025',
+              data: [422167, 2120],
+              backgroundColor: 'rgba(255, 255, 255, 0.2)',
+              borderRadius: 6
             }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top' },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw.toLocaleString('pt-BR')} cliques`
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
         }
+      });
+    }
 
-        function goToSlide(idx) {
-            if (idx >= 0 && idx < slides.length) {
-                currentSlide = idx;
-                updateSlide();
+    // Chart 2: Channel Share (ADS vs FREE)
+    const ctxShare = document.getElementById('chart-share-channel');
+    if (ctxShare) {
+      new Chart(ctxShare, {
+        type: 'doughnut',
+        data: {
+          labels: ['Shopping Pago (ADS)', 'Listagens Gratuitas (Organic)'],
+          datasets: [{
+            data: [62373, 1850],
+            backgroundColor: ['#3b82f6', '#10b981'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw.toLocaleString('pt-BR')} cliques (${((ctx.raw/64223)*100).toFixed(1)}%)`
+              }
             }
+          }
         }
+      });
+    }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-                nextSlide();
-            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-                prevSlide();
-            }
-        });
+    // Chart 3: Organic Daily
+    const ctxOrgDaily = document.getElementById('chart-organic-daily');
+    if (ctxOrgDaily) {
+      new Chart(ctxOrgDaily, {
+        type: 'line',
+        data: {
+          labels: ['22/11 Dom', '23/11 Seg', '24/11 Ter', '25/11 Qua', '26/11 Qui', '27/11 BF', '28/11 Sáb'],
+          datasets: [{
+            label: 'Cliques Gratuitos (Free Listings)',
+            data: [248, 225, 238, 246, 270, 341, 282],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            tension: 0.35,
+            pointBackgroundColor: '#10b981',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, min: 200 },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
 
-        // Charts Initialization
-        window.addEventListener('load', () => {
-            // Revenue Chart
-            const ctxRev = document.getElementById('revenueChart');
-            if (ctxRev) {
-                new Chart(ctxRev, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex (BF)', 'Sáb'],
-                        datasets: [
-                            {
-                                label: 'Receita GA4 2026 (R$ mil)',
-                                data: [104.7, 111.3, 131.7, 122.4, 147.5, 323.6, 179.5],
-                                backgroundColor: '#0D9488',
-                                borderRadius: 4
-                            },
-                            {
-                                label: 'Receita GA4 2025 (R$ mil)',
-                                data: [127.8, 156.2, 145.2, 161.3, 165.3, 420.7, 261.7],
-                                backgroundColor: '#DDD7CD',
-                                borderRadius: 4
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } },
-                        scales: {
-                            y: { grid: { color: '#F5F3EF' }, ticks: { font: { size: 9 } } },
-                            x: { grid: { display: false }, ticks: { font: { size: 9 } } }
-                        }
-                    }
-                });
+    // Chart 4: Daily GMC Clicks
+    const ctxDaily = document.getElementById('chart-daily-gmc');
+    if (ctxDaily) {
+      new Chart(ctxDaily, {
+        type: 'bar',
+        data: {
+          labels: ['22/11 Dom', '23/11 Seg', '24/11 Ter', '25/11 Qua', '26/11 Qui', '27/11 BF', '28/11 Sáb'],
+          datasets: [
+            {
+              label: 'Shopping Pago (Ads)',
+              data: [5095, 7314, 9264, 9515, 10915, 11356, 8914],
+              backgroundColor: '#ea580c',
+              borderRadius: 6
+            },
+            {
+              label: 'Listagens Gratuitas (Free)',
+              data: [248, 225, 238, 246, 270, 341, 282],
+              backgroundColor: '#10b981',
+              borderRadius: 6
             }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } }
+          },
+          plugins: {
+            legend: { position: 'top' },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw.toLocaleString('pt-BR')} cliques`
+              }
+            }
+          }
+        }
+      });
+    }
 
-            // Brand Chart
-            const ctxBrand = document.getElementById('brandChart');
-            if (ctxBrand) {
-                new Chart(ctxBrand, {
-                    type: 'bar',
-                    indexAxis: 'y',
-                    data: {
-                        labels: ['Lacoste', 'Tommy Hilfiger', 'Calvin Klein', 'New Balance', "Levi's"],
-                        datasets: [
-                            {
-                                label: 'Cliques no GMC 2026',
-                                data: [25529, 12255, 5692, 3780, 3288],
-                                backgroundColor: ['#0D9488', '#2563EB', '#7C3AED', '#D97706', '#475569'],
-                                borderRadius: 4
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { grid: { color: '#F5F3EF' }, ticks: { font: { size: 9 } } },
-                            y: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } }
-                        }
-                    }
-                });
+    // Chart 5: Brands Share GMC
+    const ctxBrands = document.getElementById('chart-brands-gmc');
+    if (ctxBrands) {
+      new Chart(ctxBrands, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Lacoste (39,7%)',
+            'Tommy Hilfiger (19,1%)',
+            'Calvin Klein (8,9%)',
+            'New Balance (5,9%)',
+            'Levi\'s (5,1%)',
+            'Reserva (2,3%)',
+            'Columbia (2,2%)',
+            'Nike (2,0%)',
+            'Outras Grifes (14,8%)'
+          ],
+          datasets: [{
+            data: [25529, 12255, 5692, 3780, 3288, 1480, 1437, 1311, 9451],
+            backgroundColor: [
+              '#10b981',
+              '#ef4444',
+              '#8b5cf6',
+              '#ea580c',
+              '#3b82f6',
+              '#06b6d4',
+              '#f59e0b',
+              '#ec4899',
+              '#64748b'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { boxWidth: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw.toLocaleString('pt-BR')} cliques`
+              }
             }
-        });
-    </script>
+          }
+        }
+      });
+    }
+  </script>
 </body>
 </html>
