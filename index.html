@@ -3,532 +3,478 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auditoria Google Merchant Center — 01 a 07/12/2026 x 2025 | Secret Outlet</title>
+  <title>Secret Outlet • Auditoria Executiva GMC (01–07/12/2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card-bg: rgba(18, 26, 43, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --primary: #3b82f6;
-      --primary-light: #60a5fa;
-      --gmc-orange: #ea580c;
-      --gmc-yellow: #f59e0b;
-      --success: #10b981;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #8b5cf6;
+      --bg: #F8FAFC;
+      --surface: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --indigo: #4F46E5;
+      --coral: #F97316;
+      --emerald: #10B981;
+      --violet: #8B5CF6;
+      --rose: #EC4899;
+      --cyan: #06B6D4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      overflow: hidden;
       height: 100vh;
       width: 100vw;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(234, 88, 12, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.10) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.10) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.10) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.08) 0px, transparent 50%);
     }
 
+    /* Header */
     header {
       height: 64px;
-      padding: 0 32px;
+      padding: 0 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--card-border);
-      background: rgba(11, 15, 25, 0.85);
-      backdrop-filter: blur(12px);
-      z-index: 100;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
       flex-shrink: 0;
     }
 
-    .brand-wrap { display: flex; align-items: center; gap: 14px; }
+    .brand-area { display: flex; align-items: center; gap: 14px; }
 
-    .gmc-badge {
-      background: linear-gradient(135deg, #ea580c, #f59e0b);
+    .logo-pill {
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
       color: #fff;
-      font-size: 11px;
+      font-family: 'Outfit', sans-serif;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
     .header-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 17px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
       font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.3px;
+      color: var(--text);
     }
 
-    .header-sub { font-size: 12px; color: var(--text-muted); margin-left: 8px; }
-
-    .nav-actions { display: flex; align-items: center; gap: 16px; }
-
-    .scorecard-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 8px;
+    .header-meta {
       font-size: 12px;
-      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.04);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn-scorecard {
+      text-decoration: none;
+      background: #fff;
+      color: var(--indigo);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       transition: all 0.2s ease;
     }
 
-    .scorecard-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .btn-scorecard:hover {
+      background: var(--indigo);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
     }
 
-    #deck-viewport {
+    /* Viewport */
+    #viewport {
       flex: 1;
       position: relative;
       overflow: hidden;
       width: 100%;
-      height: calc(100vh - 128px);
     }
 
     .slide {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(0.98) translateY(12px);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                  visibility 0.4s;
+      inset: 0;
       padding: 28px 48px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.99);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-y: auto;
     }
 
     .slide.active {
       opacity: 1;
       visibility: visible;
-      transform: scale(1) translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    .slide-badge {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--primary-light);
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      padding: 4px 12px;
-      border-radius: 20px;
-      width: fit-content;
-      margin-bottom: 12px;
-    }
-
-    .slide-badge.orange {
-      color: #fb923c;
-      background: rgba(234, 88, 12, 0.15);
-      border-color: rgba(234, 88, 12, 0.3);
-    }
-
-    .slide-badge.success {
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.25);
-    }
-
-    .slide-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
+      font-size: 11px;
       font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 10px;
+      background: rgba(79, 70, 229, 0.08);
+      color: var(--indigo);
     }
 
-    .slide-desc {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 950px;
-      line-height: 1.5;
-      margin-bottom: 24px;
+    .eyebrow.coral { background: rgba(249, 115, 22, 0.10); color: #EA580C; }
+    .eyebrow.emerald { background: rgba(16, 185, 129, 0.10); color: #059669; }
+    .eyebrow.rose { background: rgba(236, 72, 153, 0.10); color: #DB2777; }
+
+    h1, h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .slide-title { font-size: 32px; line-height: 1.15; margin-bottom: 6px; }
+    .slide-sub { font-size: 15px; color: var(--text-muted); max-width: 880px; line-height: 1.5; margin-bottom: 22px; }
 
-    .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
+    /* Bento Cards */
+    .bento-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+    .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+    .bento-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+    .bento-asym { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; flex: 1; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .kpi-card:hover { border-color: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.10);
+    }
 
-    .kpi-card::before {
-      content: '';
+    .card-accent-top {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      opacity: 0.8;
+      height: 4px;
     }
 
-    .kpi-card.orange::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
-    .kpi-card.green::before { background: linear-gradient(90deg, #10b981, #34d399); }
-
-    .kpi-label {
-      font-size: 13px;
-      font-weight: 600;
+    .kpi-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       margin-bottom: 8px;
     }
 
-    .kpi-val {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.1;
+    .kpi-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.05;
       margin-bottom: 8px;
     }
 
-    .kpi-sub { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-
-    .badge-diff { padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
-    .badge-diff.up { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .badge-diff.neutral { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
-    .badge-diff.down { background: rgba(239, 68, 68, 0.15); color: #f87171; }
-
-    .chart-container {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 20px;
-      position: relative;
-      height: 100%;
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chart-header {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .chart-box { flex: 1; position: relative; width: 100%; height: 100%; }
-
-    .table-wrap {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      overflow: hidden;
-      width: 100%;
-    }
-
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
-
-    th {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 12px 16px;
-      color: #94a3b8;
-      font-weight: 600;
-      border-bottom: 1px solid var(--card-border);
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-    }
-
-    td { padding: 11px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: #e2e8f0; }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-
-    footer {
-      height: 64px;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--card-border);
-      background: rgba(11, 15, 25, 0.9);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-      flex-shrink: 0;
-    }
-
-    .progress-bar-wrap {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #ea580c, #3b82f6);
-      width: 14.28%;
-      transition: width 0.3s ease;
-    }
-
-    .controls-wrap { display: flex; align-items: center; gap: 12px; }
-
-    .btn-nav {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
-    .btn-nav:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-1px);
-    }
-
-    .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
-
-    .dots-wrap { display: flex; align-items: center; gap: 8px; }
-
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .dot.active { width: 24px; border-radius: 4px; background: #ea580c; }
-
-    .slide-counter { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); }
-
-    .pill-brand {
+    .tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .pill-brand.lacoste { background: rgba(5, 150, 105, 0.2); color: #34d399; border: 1px solid rgba(5, 150, 105, 0.3); }
-    .pill-brand.tommy { background: rgba(220, 38, 38, 0.2); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.3); }
-    .pill-brand.calvin { background: rgba(147, 51, 234, 0.2); color: #c084fc; border: 1px solid rgba(147, 51, 234, 0.3); }
-    .pill-brand.levis { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .tag.up { background: rgba(16, 185, 129, 0.12); color: #059669; }
+    .tag.info { background: rgba(79, 70, 229, 0.10); color: var(--indigo); }
+    .tag.warn { background: rgba(249, 115, 22, 0.12); color: #EA580C; }
+
+    .chart-box {
+      flex: 1;
+      position: relative;
+      min-height: 240px;
+      width: 100%;
+    }
+
+    .exec-box {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(16, 185, 129, 0.05));
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .exec-box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--indigo);
+    }
+
+    .exec-box p, .exec-box li {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Footer */
+    footer {
+      height: 62px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--coral), var(--emerald));
+      width: 20%;
+      transition: width 0.35s ease;
+    }
+
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .dot.active { width: 28px; background: var(--indigo); }
+
+    .nav-btns { display: flex; gap: 10px; }
+    .btn-nav {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-nav:hover:not(:disabled) {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+    .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand-wrap">
-      <div class="gmc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        GMC Audit
-      </div>
-      <span class="header-title">Google Merchant Center — Auditoria 01 a 07/12/2026 x 2025</span>
-      <span class="header-sub">Secret Outlet (ID: 118399377)</span>
+    <div class="brand-area">
+      <div class="logo-pill">GMC • EXECUTIVE AUDIT</div>
+      <span class="header-title">Secret Outlet — Google Merchant Center</span>
+      <span class="header-meta">ID 118399377 • 01–07/12/2026</span>
     </div>
-    <div class="nav-actions">
-      <a href="scorecard.html" class="scorecard-btn" title="Acessar o Scorecard Oficial Google Merchant Excellence">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Ver Scorecard GMC
-      </a>
-    </div>
+    <a href="scorecard.html" class="btn-scorecard">
+      Scorecard Oficial v2026.4 →
+    </a>
   </header>
 
-  <main id="deck-viewport">
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="progress-fill"></div>
-    </div>
+  <main id="viewport">
 
-    <!-- SLIDE 1: CAPA EXECUTIVA -->
+    <!-- SLIDE 1: CAPA EXECUTIVA BENTO -->
     <section class="slide active" id="slide-1">
-      <div class="slide-badge orange">Auditoria Exclusiva Google Merchant Center</div>
-      <h1 class="slide-title">Auditoria GMC: 01 a 07/12/2026 vs. 2025</h1>
-      <p class="slide-desc">
-        Análise oficial da conta Google Merchant Center da <strong>Secret Outlet (ID: 118399377)</strong> comparando a primeira semana de dezembro de 2026 (<strong>01/12 a 07/12/2026</strong>) contra o período homólogo de 2025 (<strong>02/12 a 08/12/2025</strong>).
+      <div class="eyebrow">01 • Visão Executiva</div>
+      <h1 class="slide-title">Eficiência Máxima: O Salto do Catálogo em Dezembro</h1>
+      <p class="slide-sub">
+        Auditoria comparativa do Google Merchant Center entre <strong>01/12 a 07/12/2026</strong> e o período homólogo de <strong>02/12 a 08/12/2025</strong>. Menos desperdício de impressões, quase o dobro de relevância por clique.
       </p>
 
-      <div class="grid-4">
-        <div class="kpi-card orange">
-          <div class="kpi-label">Cliques Totais (2026)</div>
-          <div class="kpi-val">103.828</div>
-          <div class="kpi-sub"><span class="badge-diff neutral">7 dias fechados</span> 101.744 Ads + 2.084 Free</div>
+      <div class="bento-4">
+        <div class="card">
+          <div class="card-accent-top" style="background: linear-gradient(90deg, #4F46E5, #8B5CF6);"></div>
+          <div class="kpi-title">Cliques Totais (2026)</div>
+          <div class="kpi-number" style="color: var(--indigo);">103.828</div>
+          <div class="kpi-foot"><span class="tag info">101.744 Ads</span> + 2.084 Orgânicos</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Impressões de Catálogo</div>
-          <div class="kpi-val">17.558.960</div>
-          <div class="kpi-sub"><span class="badge-diff up">+85,3% CTR</span> Limpeza de Display</div>
+        <div class="card">
+          <div class="card-accent-top" style="background: linear-gradient(90deg, #10B981, #06B6D4);"></div>
+          <div class="kpi-title">CTR Geral do Catálogo</div>
+          <div class="kpi-number" style="color: var(--emerald);">0,591%</div>
+          <div class="kpi-foot"><span class="tag up">+85,3% YoY</span> vs 0,319% em 2025</div>
         </div>
-        <div class="kpi-card green">
-          <div class="kpi-label">CTR Geral (Eficiência)</div>
-          <div class="kpi-val">0,591%</div>
-          <div class="kpi-sub"><span class="badge-diff up">+0,272 p.p.</span> vs 0,319% em 2025</div>
+        <div class="card">
+          <div class="card-accent-top" style="background: linear-gradient(90deg, #F97316, #EC4899);"></div>
+          <div class="kpi-title">CTR Shopping Pago</div>
+          <div class="kpi-number" style="color: var(--coral);">0,630%</div>
+          <div class="kpi-foot"><span class="tag up">+96,3% YoY</span> Quase o dobro</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Listagens Gratuitas</div>
-          <div class="kpi-val">2.084 clk</div>
-          <div class="kpi-sub"><span class="badge-diff up">1,41M imp</span> Custo zero de mídia</div>
+        <div class="card">
+          <div class="card-accent-top" style="background: linear-gradient(90deg, #8B5CF6, #EC4899);"></div>
+          <div class="kpi-title">Scorecard Oficial Google</div>
+          <div class="kpi-number">83,2%</div>
+          <div class="kpi-foot"><span class="tag up">+13,2 p.p.</span> acima do benchmark (70%)</div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="kpi-card">
-          <div class="kpi-label">Principais Conclusões da Semana</div>
-          <ul style="margin-top: 12px; line-height: 1.8; color: #cbd5e1; font-size: 14px; padding-left: 20px;">
-            <li><strong>Salto de +85,3% no CTR Geral:</strong> O catálogo saltou de 0,319% (2025) para <strong>0,591% (2026)</strong>. No Shopping Pago (`ADS`), o CTR quase dobrou (<strong>0,630% vs 0,321%</strong>).</li>
-            <li><strong>Fim da dispersão de 2025:</strong> Em 2025 houve 127,5M de impressões massivas de baixa intenção. Em 2026, 17,5M de impressões altamente qualificadas geraram cliques mais assertivos.</li>
-            <li><strong>Conta 100% Saudável:</strong> Zero violações a nível de conta (`Account Issues: 0`) e Scorecard Oficial em <strong>83,2%</strong>.</li>
+      <div class="bento-asym">
+        <div class="exec-box">
+          <h3>💡 Análise Executiva: Por que 2026 é estruturalmente superior?</h3>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+            <li><strong>Fim da inflação de Display (2025):</strong> Em dezembro de 2025, a conta acumulou 127,5M de impressões com CTR baixo (0,319%) por veiculação aberta em redes de baixa intenção.</li>
+            <li><strong>Precisão Algorítmica (2026):</strong> Com 17,5M de impressões altamente qualificadas, o catálogo atingiu <strong>0,591% de CTR geral</strong> (+85,3% de eficiência) e <strong>0,630% no Shopping Pago</strong>.</li>
+            <li><strong>Base Orgânica Sólida:</strong> As Listagens Gratuitas (<em>Free Listings</em>) entregaram <strong>2.084 cliques a custo R$ 0,00</strong> em 1,41M de exibições.</li>
           </ul>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Parâmetros da Auditoria</div>
-          <table style="margin-top: 10px;">
-            <tr><td><strong>Conta GMC</strong></td><td class="mono">118399377 (Secret Outlet)</td></tr>
-            <tr><td><strong>Período 2026</strong></td><td class="mono">01/12/2026 a 07/12/2026</td></tr>
-            <tr><td><strong>Período Homólogo 2025</strong></td><td class="mono">02/12/2025 a 08/12/2025</td></tr>
-            <tr><td><strong>Scorecard Oficial</strong></td><td class="mono">v2026.4 (83,2% vs 70,0% Bench)</td></tr>
+        <div class="card">
+          <div class="kpi-title">Resumo de Saúde da Conta (Ao Vivo 10/12)</div>
+          <table>
+            <tr><td><strong>Account Issues</strong></td><td class="mono"><span class="tag up">0 (Zero)</span></td></tr>
+            <tr><td><strong>Aprovação Catálogo</strong></td><td class="mono"><strong>98,5%</strong> (33.174 ativos)</td></tr>
+            <tr><td><strong>Itens Não-Elegíveis</strong></td><td class="mono"><span class="tag warn">74 itens</span> (22 URLs)</td></tr>
+            <tr><td><strong>Cobertura em Ads</strong></td><td class="mono"><strong>86,7%</strong> (Meta: 95%)</td></tr>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 2: COMPARATIVO YOY -->
+    <!-- SLIDE 2: YOY EFICIÊNCIA VS VOLUME -->
     <section class="slide" id="slide-2">
-      <div class="slide-badge">Comparativo Anual (YoY)</div>
-      <h2 class="slide-title">01–07/12/2026 vs. 02–08/12/2025</h2>
-      <p class="slide-desc">
-        Comparação direta entre os dois períodos no Google Merchant Center, separando Shopping Pago (ADS) e Listagens Gratuitas (ORGANIC).
+      <div class="eyebrow coral">02 • Comparativo Anual (YoY)</div>
+      <h2 class="slide-title">Qualidade vs. Volume: 2026 x 2025</h2>
+      <p class="slide-sub">
+        Comparação direta entre <strong>01–07/12/2026</strong> e <strong>02–08/12/2025</strong>. A redução de impressões vazias elevou o CTR do Shopping Pago em +96,3%.
       </p>
 
-      <div class="grid-2">
-        <div class="chart-container">
-          <div class="chart-header">
-            <span>Cliques no GMC por Canal (2026 vs 2025)</span>
-          </div>
+      <div class="bento-2">
+        <div class="card">
+          <div class="kpi-title">Salto de Eficiência (CTR %): 2025 vs. 2026</div>
           <div class="chart-box">
-            <canvas id="chart-yoy-clicks"></canvas>
+            <canvas id="chart-ctr-yoy"></canvas>
           </div>
         </div>
-
-        <div class="table-wrap">
+        <div class="card">
+          <div class="kpi-title">Matriz Comparativa Oficial GMC</div>
           <table>
             <thead>
               <tr>
-                <th>Métrica Oficial GMC</th>
+                <th>Indicador GMC</th>
                 <th>01–07/12/2026</th>
                 <th>02–08/12/2025</th>
-                <th>Variação YoY</th>
+                <th>Variação</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Cliques Totais</strong></td>
-                <td class="mono" style="color: #60a5fa; font-weight: 700;">103.828</td>
+                <td class="mono"><strong>103.828</strong></td>
                 <td class="mono">406.272</td>
-                <td><span class="badge-diff neutral">-74,4%</span></td>
+                <td><span class="tag info">-74,4%</span></td>
               </tr>
               <tr>
                 <td>— Shopping Pago (ADS)</td>
                 <td class="mono">101.744</td>
                 <td class="mono">403.746</td>
-                <td><span class="badge-diff neutral">-74,8%</span></td>
+                <td><span class="tag info">-74,8%</span></td>
               </tr>
               <tr>
-                <td>— Listagens Gratuitas (ORGANIC)</td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">2.084</td>
+                <td>— Free Listings (ORG)</td>
+                <td class="mono" style="color: var(--emerald); font-weight: 700;">2.084</td>
                 <td class="mono">2.526</td>
-                <td><span class="badge-diff neutral">-17,5%</span></td>
+                <td><span class="tag info">-17,5%</span></td>
               </tr>
               <tr>
                 <td><strong>Impressões Totais</strong></td>
                 <td class="mono">17.558.960</td>
                 <td class="mono">127.495.401</td>
-                <td><span class="badge-diff neutral">-86,2%</span></td>
-              </tr>
-              <tr>
-                <td>— Impressões ADS</td>
-                <td class="mono">16.142.099</td>
-                <td class="mono">125.968.788</td>
-                <td><span class="badge-diff neutral">-87,2%</span></td>
-              </tr>
-              <tr>
-                <td>— Impressões Free Listings</td>
-                <td class="mono" style="color: #34d399;">1.416.861</td>
-                <td class="mono">1.526.613</td>
-                <td><span class="badge-diff neutral">-7,2%</span></td>
+                <td><span class="tag info">-86,2%</span></td>
               </tr>
               <tr>
                 <td><strong>CTR Geral</strong></td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">0,591%</td>
+                <td class="mono" style="color: var(--emerald); font-weight: 700;">0,591%</td>
                 <td class="mono">0,319%</td>
-                <td><span class="badge-diff up">+85,3%</span></td>
+                <td><span class="tag up">+85,3%</span></td>
               </tr>
               <tr>
-                <td>— CTR Shopping Pago (ADS)</td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">0,630%</td>
+                <td><strong>CTR Shopping Pago</strong></td>
+                <td class="mono" style="color: var(--coral); font-weight: 700;">0,630%</td>
                 <td class="mono">0,321%</td>
-                <td><span class="badge-diff up">+96,3%</span></td>
-              </tr>
-              <tr>
-                <td>— CTR Free Listings</td>
-                <td class="mono">0,147%</td>
-                <td class="mono">0,165%</td>
-                <td><span class="badge-diff neutral">-10,9%</span></td>
+                <td><span class="tag up">+96,3%</span></td>
               </tr>
             </tbody>
           </table>
@@ -536,94 +482,35 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: EVOLUÇÃO DIÁRIA -->
+    <!-- SLIDE 3: RITMO DIÁRIO -->
     <section class="slide" id="slide-3">
-      <div class="slide-badge orange">Curva Diária</div>
-      <h2 class="slide-title">Evolução Diária no GMC (01 a 07/12/2026)</h2>
-      <p class="slide-desc">
-        Acompanhamento diário de cliques pagos, cliques orgânicos gratuitos e taxa de cliques (CTR) ao longo da semana.
+      <div class="eyebrow emerald">03 • Curva Diária</div>
+      <h2 class="slide-title">Ritmo Diário & Aceleração de CTR (01–07/12)</h2>
+      <p class="slide-sub">
+        O tráfego manteve-se consistente durante toda a semana, atingindo o pico de eficiência no domingo (<strong>0,73% de CTR</strong>) e forte retomada na segunda-feira (<strong>17.344 cliques</strong>).
       </p>
 
-      <div class="grid-2">
-        <div class="chart-container">
-          <div class="chart-header">
-            <span>Cliques Diários (Ads + Free Listings)</span>
-            <span class="mono" style="font-size: 12px; color: #34d399;">Pico de CTR: 0,73% (06/12)</span>
-          </div>
+      <div class="bento-asym">
+        <div class="card">
+          <div class="kpi-title">Cliques Diários vs. Curva de CTR (%)</div>
           <div class="chart-box">
-            <canvas id="chart-daily-gmc"></canvas>
+            <canvas id="chart-daily-combo"></canvas>
           </div>
         </div>
-
-        <div class="table-wrap">
+        <div class="card">
+          <div class="kpi-title">Detalhamento Dia a Dia</div>
           <table>
             <thead>
-              <tr>
-                <th>Data</th>
-                <th>Dia</th>
-                <th>Cliques Ads</th>
-                <th>Cliques Free</th>
-                <th>Total Cliques</th>
-                <th>CTR Geral</th>
-              </tr>
+              <tr><th>Data</th><th>Ads</th><th>Free</th><th>Total</th><th>CTR</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="mono">01/12/2026</td>
-                <td>Terça</td>
-                <td class="mono">17.653</td>
-                <td class="mono">293</td>
-                <td class="mono" style="color: #60a5fa; font-weight: 700;">17.946</td>
-                <td class="mono">0,55%</td>
-              </tr>
-              <tr>
-                <td class="mono">02/12/2026</td>
-                <td>Quarta</td>
-                <td class="mono">12.317</td>
-                <td class="mono">279</td>
-                <td class="mono">12.596</td>
-                <td class="mono">0,48%</td>
-              </tr>
-              <tr>
-                <td class="mono">03/12/2026</td>
-                <td>Quinta</td>
-                <td class="mono">13.736</td>
-                <td class="mono">311</td>
-                <td class="mono">14.047</td>
-                <td class="mono">0,63%</td>
-              </tr>
-              <tr>
-                <td class="mono">04/12/2026</td>
-                <td>Sexta</td>
-                <td class="mono">12.873</td>
-                <td class="mono">274</td>
-                <td class="mono">13.147</td>
-                <td class="mono">0,47%</td>
-              </tr>
-              <tr>
-                <td class="mono">05/12/2026</td>
-                <td>Sábado</td>
-                <td class="mono">13.911</td>
-                <td class="mono">278</td>
-                <td class="mono">14.189</td>
-                <td class="mono">0,63%</td>
-              </tr>
-              <tr style="background: rgba(16, 185, 129, 0.1);">
-                <td class="mono">06/12/2026</td>
-                <td>Domingo</td>
-                <td class="mono">14.225</td>
-                <td class="mono">334</td>
-                <td class="mono">14.559</td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">0,73%</td>
-              </tr>
-              <tr>
-                <td class="mono">07/12/2026</td>
-                <td>Segunda</td>
-                <td class="mono">17.029</td>
-                <td class="mono">315</td>
-                <td class="mono" style="color: #60a5fa; font-weight: 700;">17.344</td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">0,72%</td>
-              </tr>
+              <tr><td class="mono">01/12 Ter</td><td class="mono">17.653</td><td class="mono">293</td><td class="mono"><strong>17.946</strong></td><td class="mono">0,55%</td></tr>
+              <tr><td class="mono">02/12 Qua</td><td class="mono">12.317</td><td class="mono">279</td><td class="mono">12.596</td><td class="mono">0,48%</td></tr>
+              <tr><td class="mono">03/12 Qui</td><td class="mono">13.736</td><td class="mono">311</td><td class="mono">14.047</td><td class="mono">0,63%</td></tr>
+              <tr><td class="mono">04/12 Sex</td><td class="mono">12.873</td><td class="mono">274</td><td class="mono">13.147</td><td class="mono">0,47%</td></tr>
+              <tr><td class="mono">05/12 Sáb</td><td class="mono">13.911</td><td class="mono">278</td><td class="mono">14.189</td><td class="mono">0,63%</td></tr>
+              <tr style="background: rgba(16, 185, 129, 0.08);"><td class="mono"><strong>06/12 Dom</strong></td><td class="mono">14.225</td><td class="mono">334</td><td class="mono">14.559</td><td class="mono" style="color: var(--emerald); font-weight: 700;">0,73%</td></tr>
+              <tr><td class="mono"><strong>07/12 Seg</strong></td><td class="mono">17.029</td><td class="mono">315</td><td class="mono"><strong>17.344</strong></td><td class="mono" style="color: var(--emerald); font-weight: 700;">0,72%</td></tr>
             </tbody>
           </table>
         </div>
@@ -632,255 +519,238 @@
 
     <!-- SLIDE 4: TOP 10 MARCAS -->
     <section class="slide" id="slide-4">
-      <div class="slide-badge">Auditoria de Marcas</div>
-      <h2 class="slide-title">Top 10 Grifes no GMC (01 a 07/12/2026)</h2>
-      <p class="slide-desc">
-        Lacoste, Tommy Hilfiger e Calvin Klein lideram o volume de cliques do catálogo na primeira semana de dezembro.
+      <div class="eyebrow rose">04 • Inteligência de Marcas</div>
+      <h2 class="slide-title">Top 10 Grifes: Volume vs. Atratividade (CTR)</h2>
+      <p class="slide-sub">
+        <strong>Lacoste</strong> e <strong>Tommy Hilfiger</strong> dominam o volume absoluto, enquanto <strong>Tommy Jeans (0,95% CTR)</strong> e <strong>John John (0,81% CTR)</strong> lideram em taxa de atratividade por impressão.
       </p>
 
-      <div class="grid-2">
-        <div class="chart-container">
-          <div class="chart-header">
-            <span>Distribuição de Cliques por Marca (Top 10)</span>
-          </div>
+      <div class="bento-2">
+        <div class="card">
+          <div class="kpi-title">Volume de Cliques por Grife (Top 10)</div>
           <div class="chart-box">
-            <canvas id="chart-brands-gmc"></canvas>
+            <canvas id="chart-brands-bar"></canvas>
           </div>
         </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Marca / Grife</th>
-                <th>Cliques GMC</th>
-                <th>Impressões</th>
-                <th>CTR</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="pill-brand lacoste">1. Lacoste</span></td>
-                <td class="mono" style="font-weight: 700; color: #34d399;">28.936</td>
-                <td class="mono">5.052.306</td>
-                <td class="mono">0,57%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand tommy">2. Tommy Hilfiger</span></td>
-                <td class="mono" style="font-weight: 700; color: #f87171;">26.887</td>
-                <td class="mono">5.378.573</td>
-                <td class="mono">0,50%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand calvin">3. Calvin Klein</span></td>
-                <td class="mono" style="font-weight: 700; color: #c084fc;">12.850</td>
-                <td class="mono">1.685.819</td>
-                <td class="mono" style="color: #34d399;">0,76%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand levis">4. Levi's</span></td>
-                <td class="mono" style="font-weight: 700;">5.248</td>
-                <td class="mono">730.098</td>
-                <td class="mono" style="color: #34d399;">0,72%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">5. Reserva</span></td>
-                <td class="mono">3.784</td>
-                <td class="mono">520.599</td>
-                <td class="mono">0,73%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">6. Tommy Jeans</span></td>
-                <td class="mono">3.447</td>
-                <td class="mono">363.981</td>
-                <td class="mono" style="color: #34d399; font-weight: 700;">0,95%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">7. Aramis</span></td>
-                <td class="mono">3.149</td>
-                <td class="mono">473.190</td>
-                <td class="mono">0,67%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">8. Osklen</span></td>
-                <td class="mono">2.955</td>
-                <td class="mono">376.337</td>
-                <td class="mono" style="color: #34d399;">0,79%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">9. New Balance</span></td>
-                <td class="mono">2.394</td>
-                <td class="mono">389.764</td>
-                <td class="mono">0,61%</td>
-              </tr>
-              <tr>
-                <td><span class="pill-brand">10. John John</span></td>
-                <td class="mono">1.818</td>
-                <td class="mono">225.281</td>
-                <td class="mono" style="color: #34d399;">0,81%</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="card">
+          <div class="kpi-title">Eficiência de Clique (CTR %) por Grife</div>
+          <div class="chart-box">
+            <canvas id="chart-brands-ctr"></canvas>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 5: SAÚDE DO CATÁLOGO -->
+    <!-- SLIDE 5: SAÚDE & PLANO DE AÇÃO -->
     <section class="slide" id="slide-5">
-      <div class="slide-badge success">Saúde & Conformidade</div>
-      <h2 class="slide-title">Saúde da Conta & Diagnóstico de Ofertas</h2>
-      <p class="slide-desc">
-        Status ao vivo do catálogo da Secret Outlet no Google Merchant Center em 10/12/2026.
+      <div class="eyebrow emerald">05 • Saúde & Plano de Ação</div>
+      <h2 class="slide-title">Diagnóstico de Catálogo & Próximos Passos</h2>
+      <p class="slide-sub">
+        Conta 100% livre de penalidades. Foco imediato em zerar os 22 erros de URL e destravar os 13,3% de produtos sem lance ativo.
       </p>
 
-      <div class="grid-3">
-        <div class="kpi-card green">
-          <div class="kpi-label">Account Issues</div>
-          <div class="kpi-val" style="color: #34d399;">0</div>
-          <div class="kpi-sub"><span class="badge-diff up">100% Regular</span> Sem penalidades</div>
-          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
-            Conta operando com reputação intacta perante o Google, sem avisos ou risco de suspensão.
+      <div class="bento-3" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-accent-top" style="background: var(--emerald);"></div>
+          <div class="kpi-title">1. Corrigir 22 URLs (Landing Page)</div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-top: 6px;">
+            Dos 74 itens não-elegíveis, <strong>22 estão reprovados por `landing_page_error`</strong>. Restaurar essas URLs devolve 100% da elegibilidade técnica imediata.
           </p>
+          <div class="kpi-foot" style="margin-top: 12px;"><span class="tag warn">Ação Imediata</span> Feed / Plataforma</div>
         </div>
 
-        <div class="kpi-card">
-          <div class="kpi-label">Scorecard Oficial (v2026.4)</div>
-          <div class="kpi-val" style="color: #60a5fa;">83,2%</div>
-          <div class="kpi-sub"><span class="badge-diff up">+13,2 p.p.</span> vs 70,0% Benchmark</div>
-          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
-            Catálogo com 98,5% de aprovação e 100% de conformidade GS1 nos GTINs mapeados.
+        <div class="card">
+          <div class="card-accent-top" style="background: var(--indigo);"></div>
+          <div class="kpi-title">2. Campanha Catch-All (Ads)</div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-top: 6px;">
+            Criar 1 campanha <strong>Standard Shopping</strong> de prioridade baixa e CPC controlado (R$ 0,25–0,40) para cobrir os <strong>~4.477 SKUs</strong> sem lance ativo.
           </p>
+          <div class="kpi-foot" style="margin-top: 12px;"><span class="tag info">+3,5 p.p. no Score</span> Meta: 95%+</div>
         </div>
 
-        <div class="kpi-card orange">
-          <div class="kpi-label">Itens Não-Elegíveis / Limitados</div>
-          <div class="kpi-val" style="color: #fb923c;">74</div>
-          <div class="kpi-sub"><span class="badge-diff neutral">0,2% do catálogo</span> 22 erros de URL</div>
-          <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
-            29 `ELIGIBLE_LIMITED` (moda íntima), 23 `PENDING` e 22 `NOT_ELIGIBLE_OR_DISAPPROVED` por `landing_page_error`.
+        <div class="card">
+          <div class="card-accent-top" style="background: var(--coral);"></div>
+          <div class="kpi-title">3. Escalar Grifes de Alto CTR</div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-top: 6px;">
+            <strong>Tommy Jeans (0,95%)</strong>, <strong>John John (0,81%)</strong> e <strong>Osklen (0,79%)</strong> têm CTR muito acima da média. Garantir estoque e orçamento dedicado para o Natal.
           </p>
+          <div class="kpi-foot" style="margin-top: 12px;"><span class="tag up">Alta Conversão</span> Oportunidade</div>
         </div>
       </div>
 
-      <div class="kpi-card" style="margin-top: 20px;">
-        <div class="kpi-label">Plano de Ação Imediato no GMC & Google Ads</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; font-size: 13px; color: #cbd5e1; line-height: 1.6;">
-          <div>
-            <strong>1. Corrigir os 22 `landing_page_error`:</strong><br>
-            Validar e restaurar as 22 URLs que retornaram erro de página de destino para zerar as reprovações técnicas.
-          </div>
-          <div>
-            <strong>2. Ativar Campanha Catch-All (Standard Shopping):</strong><br>
-            Criar campanha de prioridade baixa e CPC controlado para cobrir os ~13,3% de produtos sem lances e elevar `Increase Targeted Products` de 86,7% para 95%+.
-          </div>
+      <div class="exec-box" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3>Status Geral: Conta Pronta para Escala de Natal</h3>
+          <p><strong>0 Account Issues</strong> • <strong>83,2% Scorecard Oficial</strong> • <strong>+85,3% de CTR YoY</strong></p>
         </div>
+        <a href="scorecard.html" class="btn-scorecard">Abrir Scorecard Completo →</a>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <div class="slide-counter">
-      Slide <span id="current-slide" style="color: #fff; font-weight: 700;">1</span> de <span id="total-slides">5</span>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+    <div class="mono" style="font-size: 12px; color: var(--text-muted);">
+      Slide <strong id="cur-num" style="color: var(--text);">1</strong> / 5
     </div>
-
-    <div class="dots-wrap" id="dots-container"></div>
-
-    <div class="controls-wrap">
-      <button class="btn-nav" id="btn-prev" onclick="prevSlide()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        Anterior
-      </button>
-      <button class="btn-nav" id="btn-next" onclick="nextSlide()">
-        Próximo
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </button>
+    <div class="dots" id="dots"></div>
+    <div class="nav-btns">
+      <button class="btn-nav" id="prev" onclick="prevSlide()">← Anterior</button>
+      <button class="btn-nav" id="next" onclick="nextSlide()">Próximo →</button>
     </div>
   </footer>
 
   <script>
-    let currentSlide = 1;
-    const totalSlides = 5;
+    let current = 1;
+    const total = 5;
     const slides = document.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('dots-container');
-    const progressFill = document.getElementById('progress-fill');
-    const curSlideSpan = document.getElementById('current-slide');
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
+    const dotsEl = document.getElementById('dots');
+    const progressEl = document.getElementById('progress');
+    const curNum = document.getElementById('cur-num');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
 
-    for (let i = 1; i <= totalSlides; i++) {
-      const dot = document.createElement('div');
-      dot.className = `dot ${i === 1 ? 'active' : ''}`;
-      dot.onclick = () => goToSlide(i);
-      dotsContainer.appendChild(dot);
+    for (let i = 1; i <= total; i++) {
+      const d = document.createElement('div');
+      d.className = `dot ${i === 1 ? 'active' : ''}`;
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
     }
 
-    function updateSlideUI() {
-      slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === currentSlide));
-      document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx + 1 === currentSlide));
-      curSlideSpan.textContent = currentSlide;
-      progressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
-      btnPrev.disabled = currentSlide === 1;
-      btnNext.disabled = currentSlide === totalSlides;
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i + 1 === current));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i + 1 === current));
+      curNum.textContent = current;
+      progressEl.style.width = `${(current / total) * 100}%`;
+      prevBtn.disabled = current === 1;
+      nextBtn.disabled = current === total;
     }
 
-    function goToSlide(n) { if (n >= 1 && n <= totalSlides) { currentSlide = n; updateSlideUI(); } }
-    function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateSlideUI(); } }
-    function prevSlide() { if (currentSlide > 1) { currentSlide--; updateSlideUI(); } }
+    function goTo(n) { if (n >= 1 && n <= total) { current = n; update(); } }
+    function nextSlide() { if (current < total) { current++; update(); } }
+    function prevSlide() { if (current > 1) { current--; update(); } }
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) nextSlide();
+      else if (['ArrowLeft', 'PageUp'].includes(e.key)) prevSlide();
     });
 
-    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.color = '#475569';
     Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
 
-    new Chart(document.getElementById('chart-yoy-clicks'), {
+    // Slide 2: CTR YoY
+    new Chart(document.getElementById('chart-ctr-yoy'), {
       type: 'bar',
       data: {
-        labels: ['Shopping Pago (ADS)', 'Listagens Gratuitas (Free)'],
+        labels: ['CTR Geral', 'CTR Shopping Pago (ADS)', 'CTR Free Listings'],
         datasets: [
-          { label: '01–07/12/2026', data: [101744, 2084], backgroundColor: '#3b82f6', borderRadius: 6 },
-          { label: '02–08/12/2025', data: [403746, 2526], backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: 6 }
+          {
+            label: '01–07/12/2026',
+            data: [0.591, 0.630, 0.147],
+            backgroundColor: ['#4F46E5', '#F97316', '#10B981'],
+            borderRadius: 10
+          },
+          {
+            label: '02–08/12/2025',
+            data: [0.319, 0.321, 0.165],
+            backgroundColor: ['rgba(15, 23, 42, 0.12)', 'rgba(15, 23, 42, 0.12)', 'rgba(15, 23, 42, 0.12)'],
+            borderRadius: 10
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.raw.toFixed(3)}%` } }
+        },
+        scales: {
+          y: { grid: { color: 'rgba(15, 23, 42, 0.05)' }, ticks: { callback: (v) => v + '%' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // Slide 3: Daily Combo (Bar + Line)
+    new Chart(document.getElementById('chart-daily-combo'), {
+      type: 'bar',
+      data: {
+        labels: ['01/12 Ter', '02/12 Qua', '03/12 Qui', '04/12 Sex', '05/12 Sáb', '06/12 Dom', '07/12 Seg'],
+        datasets: [
+          {
+            type: 'line',
+            label: 'CTR (%)',
+            data: [0.55, 0.48, 0.63, 0.47, 0.63, 0.73, 0.72],
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderWidth: 3,
+            tension: 0.35,
+            yAxisID: 'y1',
+            pointRadius: 5,
+            pointBackgroundColor: '#10B981'
+          },
+          {
+            type: 'bar',
+            label: 'Cliques Totais',
+            data: [17946, 12596, 14047, 13147, 14189, 14559, 17344],
+            backgroundColor: 'rgba(79, 70, 229, 0.85)',
+            borderRadius: 8,
+            yAxisID: 'y'
+          }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'top' } },
-        scales: { y: { grid: { color: 'rgba(255, 255, 255, 0.05)' } }, x: { grid: { display: false } } }
+        scales: {
+          y: { position: 'left', grid: { color: 'rgba(15, 23, 42, 0.05)' } },
+          y1: { position: 'right', grid: { display: false }, min: 0.3, max: 0.85, ticks: { callback: (v) => v + '%' } },
+          x: { grid: { display: false } }
+        }
       }
     });
 
-    new Chart(document.getElementById('chart-daily-gmc'), {
+    // Slide 4A: Brands Bar
+    new Chart(document.getElementById('chart-brands-bar'), {
       type: 'bar',
-      data: {
-        labels: ['01/12 Ter', '02/12 Qua', '03/12 Qui', '04/12 Sex', '05/12 Sáb', '06/12 Dom', '07/12 Seg'],
-        datasets: [
-          { label: 'Shopping Pago (Ads)', data: [17653, 12317, 13736, 12873, 13911, 14225, 17029], backgroundColor: '#ea580c', borderRadius: 6 },
-          { label: 'Listagens Gratuitas (Free)', data: [293, 279, 311, 274, 278, 334, 315], backgroundColor: '#10b981', borderRadius: 6 }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } } },
-        plugins: { legend: { position: 'top' } }
-      }
-    });
-
-    new Chart(document.getElementById('chart-brands-gmc'), {
-      type: 'doughnut',
       data: {
         labels: ['Lacoste', 'Tommy Hilfiger', 'Calvin Klein', "Levi's", 'Reserva', 'Tommy Jeans', 'Aramis', 'Osklen', 'New Balance', 'John John'],
         datasets: [{
+          label: 'Cliques',
           data: [28936, 26887, 12850, 5248, 3784, 3447, 3149, 2955, 2394, 1818],
-          backgroundColor: ['#10b981', '#ef4444', '#8b5cf6', '#3b82f6', '#06b6d4', '#f43f5e', '#f59e0b', '#ec4899', '#ea580c', '#64748b'],
-          borderWidth: 0
+          backgroundColor: ['#10B981', '#F97316', '#8B5CF6', '#3B82F6', '#06B6D4', '#EC4899', '#6366F1', '#14B8A6', '#F59E0B', '#64748B'],
+          borderRadius: 6
         }]
       },
       options: {
+        indexAxis: 'y',
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { color: 'rgba(15, 23, 42, 0.05)' } }, y: { grid: { display: false } } }
+      }
+    });
+
+    // Slide 4B: Brands CTR
+    new Chart(document.getElementById('chart-brands-ctr'), {
+      type: 'bar',
+      data: {
+        labels: ['Tommy Jeans', 'John John', 'Osklen', 'Calvin Klein', 'Reserva', "Levi's", 'Aramis', 'New Balance', 'Lacoste', 'Tommy Hilfiger'],
+        datasets: [{
+          label: 'CTR (%)',
+          data: [0.95, 0.81, 0.79, 0.76, 0.73, 0.72, 0.67, 0.61, 0.57, 0.50],
+          backgroundColor: ['#EC4899', '#8B5CF6', '#14B8A6', '#6366F1', '#06B6D4', '#3B82F6', '#4F46E5', '#F59E0B', '#10B981', '#F97316'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(15, 23, 42, 0.05)' }, ticks: { callback: (v) => v + '%' } },
+          y: { grid: { display: false } }
+        }
       }
     });
   </script>
